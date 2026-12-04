@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Token Usage Dashboard</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --bg-card: #121826;
+      --bg-elevated: #1a2234;
+      --bg-hover: #232e45;
+      --border: #243049;
+      --text: #e6edf7;
+      --text-muted: #8b9bb4;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --heat-0: #161f30;
+      --heat-1: #0e4429;
+      --heat-2: #006d32;
+      --heat-3: #26a641;
+      --heat-4: #39d353;
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+    [data-theme="light"] {
+      --bg: #f4f6fb;
+      --bg-card: #ffffff;
+      --bg-elevated: #eef2f9;
+      --bg-hover: #e2e8f3;
+      --border: #d8e0ee;
+      --text: #0f172a;
+      --text-muted: #5b6b84;
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --heat-0: #ebedf0;
+      --heat-1: #9be9a8;
+      --heat-2: #40c463;
+      --heat-3: #30a14e;
+      --heat-4: #216e39;
+      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 20px 60px;
+    }
+    .container { max-width: 1280px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+    .brand h1 {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #38bdf8, #34d399);
+      box-shadow: 0 0 12px rgba(56, 189, 248, 0.7);
+    }
+    .meta-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 3px; }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    button, select {
+      font: inherit;
+      color: var(--text);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    button:hover, select:hover { background: var(--bg-hover); }
+    button.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+    .filters-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px 24px;
+      align-items: center;
+    }
+    .filter-group {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .filter-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin-right: 2px;
+    }
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      cursor: pointer;
+      user-select: none;
+    }
+    .chip.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-title { font-size: 12px; color: var(--text-muted); font-weight: 500; }
+    .kpi-val {
+      font-size: 24px;
+      font-weight: 700;
+      margin: 6px 0 4px;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+    }
+    .kpi-sub { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 15px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg-group {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-group button {
+      border: none;
+      background: transparent;
+      padding: 4px 11px;
+      border-radius: 7px;
+      font-size: 12.5px;
+    }
+    .seg-group button.active {
+      background: var(--bg-card);
+      color: var(--accent);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+    }
+
+    .heatmap-wrap {
+      overflow-x: auto;
+      padding-bottom: 6px;
+    }
+    .heatmap-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .legend-scale {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .legend-box {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+    }
+    .pinned-banner {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .pinned-banner.show { display: inline-flex; }
+
+    .chart-box {
+      width: 100%;
+      overflow-x: auto;
+    }
+    .chart-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 16px;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+    .legend-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+    }
+
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    th, td {
+      padding: 10px 12px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    th:first-child, td:first-child { text-align: left; }
+    th {
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 12px;
+      background: var(--bg-elevated);
+    }
+    tr:hover td { background: var(--bg-hover); }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .badge-antigravity { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
+    .badge-codex { background: rgba(52, 211, 153, 0.16); color: #34d399; }
+    .badge-claude { background: rgba(251, 146, 60, 0.16); color: #fb923c; }
+    .bar-track {
+      width: 90px;
+      height: 7px;
+      background: var(--bg-elevated);
+      border-radius: 99px;
+      overflow: hidden;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+    .bar-fill { height: 100%; background: var(--accent); border-radius: 99px; }
+
+    #tooltip {
+      position: fixed;
+      pointer-events: none;
+      z-index: 9999;
+      background: rgba(15, 23, 42, 0.96);
+      color: #f8fafc;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      max-width: 320px;
+      display: none;
+      font-variant-numeric: tabular-nums;
+    }
+    .tt-title { font-weight: 700; margin-bottom: 5px; font-size: 12.5px; color: #38bdf8; }
+    .tt-row { display: flex; justify-content: space-between; gap: 14px; margin-top: 2px; }
+    .tt-divider { border-top: 1px solid rgba(148, 163, 184, 0.2); margin: 5px 0; }
+    .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <h1><span class="brand-dot"></span>AI Token 用量看板</h1>
+        <div class="meta-sub" id="metaSub">正在加载统计数据...</div>
+      </div>
+      <div class="header-actions">
+        <button id="exportCsvBtn" title="导出当前筛选明细 CSV">导出 CSV</button>
+        <button id="themeBtn">切换浅色/深色</button>
+      </div>
+    </header>
+
+    <section class="card">
+      <div class="filters-grid">
+        <div class="filter-group">
+          <span class="filter-label">电脑</span>
+          <div id="hostChips" class="filter-group"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">来源</span>
+          <div id="sourceChips" class="filter-group"></div>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">模型</span>
+          <select id="modelSelect"><option value="ALL">全部模型</option></select>
+        </div>
+        <div class="filter-group">
+          <span class="filter-label">统计口径</span>
+          <select id="metricSelect">
+            <option value="total">总 Token（含缓存读取）</option>
+            <option value="net">净消耗 Token（新增输入 + 缓存写 + 输出）</option>
+            <option value="output">输出 Token（含推理）</option>
+            <option value="calls">调用次数（Turns）</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="kpi-grid" id="kpiGrid"></section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title">
+          <span>年度每日热力图</span>
+          <span id="pinnedDateBanner" class="pinned-banner">
+            <span id="pinnedDateText"></span>
+            <button id="clearPinnedBtn" style="padding:1px 6px;font-size:11px;">清除</button>
+          </span>
+        </div>
+        <div class="seg-group" id="yearTabs"></div>
+      </div>
+      <div class="heatmap-wrap" id="heatmapContainer"></div>
+      <div class="heatmap-footer">
+        <span id="heatmapSummary">点击任意日期方格可单独筛选当天明细</span>
+        <div class="legend-scale">
+          <span>少</span>
+          <span class="legend-box" style="background:var(--heat-0)"></span>
+          <span class="legend-box" style="background:var(--heat-1)"></span>
+          <span class="legend-box" style="background:var(--heat-2)"></span>
+          <span class="legend-box" style="background:var(--heat-3)"></span>
+          <span class="legend-box" style="background:var(--heat-4)"></span>
+          <span>多</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title">时间趋势与结构拆分</div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <div class="seg-group" id="granularityTabs">
+            <button data-gran="day" class="active">日</button>
+            <button data-gran="week">周</button>
+            <button data-gran="month">月</button>
+            <button data-gran="year">年</button>
+          </div>
+          <div class="seg-group" id="stackByTabs">
+            <button data-stack="model" class="active">按模型堆叠</button>
+            <button data-stack="host">按电脑堆叠</button>
+            <button data-stack="source">按来源堆叠</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart-box" id="barChartContainer"></div>
+      <div class="chart-legend" id="barLegend"></div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <div class="section-title">分类汇总明细</div>
+        <div class="seg-group" id="tableTabs">
+          <button data-tab="model" class="active">分模型排行</button>
+          <button data-tab="host">分电脑对比</button>
+          <button data-tab="period">分日期周期（日/周/月/年）</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="tableContainer"></div>
+    </section>
+  </div>
+
+  <div id="tooltip"></div>
+
+  <script src="./data/all.js"></script>
+  <script>
+    const PALETTE = [
+      '#38bdf8', '#34d399', '#a78bfa', '#fb923c', '#f472b6',
+      '#facc15', '#60a5fa', '#2dd4bf', '#f87171', '#c084fc',
+      '#4ade80', '#fbbf24'
+    ];
+
+    const state = {
+      raw: null,
+      selectedHosts: new Set(),
+      selectedSources: new Set(),
+      selectedModel: 'ALL',
+      metric: 'total',
+      year: null,
+      pinnedDate: null,
+      granularity: 'day',
+      stackBy: 'model',
+      tableTab: 'model',
+      colorMap: new Map(),
+    };
+
+    function fmtCompact(n) {
+      if (state.metric === 'calls') return Math.round(n).toLocaleString();
+      if (n >= 1e8) return (n / 1e8).toFixed(2) + ' 亿';
+      if (n >= 1e4) return (n / 1e4).toFixed(1) + ' 万';
+      return Math.round(n).toLocaleString();
+    }
+
+    function fmtNum(n) {
+      return Math.round(n || 0).toLocaleString();
+    }
+
+    function metricVal(r) {
+      if (state.metric === 'net') return (r.uncached_input || 0) + (r.cache_write || 0) + (r.output || 0);
+      if (state.metric === 'output') return r.output || 0;
+      if (state.metric === 'calls') return r.calls || 0;
+      return r.total || 0;
+    }
+
+    function metricLabel() {
+      if (state.metric === 'net') return '净消耗 Token';
+      if (state.metric === 'output') return '输出 Token';
+      if (state.metric === 'calls') return '调用次数';
+      return '总 Token';
+    }
+
+    function getISOWeek(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      const dt = new Date(Date.UTC(y, m - 1, d));
+      const dayNum = dt.getUTCDay() || 7;
+      dt.setUTCDate(dt.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(dt.getUTCFullYear(), 0, 1));
+      const weekNo = Math.ceil((((dt - yearStart) / 86400000) + 1) / 7);
+      return `${dt.getUTCFullYear()}-W${String(weekNo).padStart(2, '0')}`;
+    }
+
+    function periodKey(dateStr, gran) {
+      if (gran === 'year') return dateStr.slice(0, 4);
+      if (gran === 'month') return dateStr.slice(0, 7);
+      if (gran === 'week') return getISOWeek(dateStr);
+      return dateStr;
+    }
+
+    function getColor(key) {
+      if (!state.colorMap.has(key)) {
+        state.colorMap.set(key, PALETTE[state.colorMap.size % PALETTE.length]);
+      }
+      return state.colorMap.get(key);
+    }
+
+    function showTooltip(evt, html) {
+      const tt = document.getElementById('tooltip');
+      tt.innerHTML = html;
+      tt.style.display = 'block';
+      const pad = 14;
+      let x = evt.clientX + pad;
+      let y = evt.clientY + pad;
+      const rect = tt.getBoundingClientRect();
+      if (x + rect.width > window.innerWidth - 10) x = evt.clientX - rect.width - pad;
+      if (y + rect.height > window.innerHeight - 10) y = evt.clientY - rect.height - pad;
+      tt.style.left = Math.max(8, x) + 'px';
+      tt.style.top = Math.max(8, y) + 'px';
+    }
+
+    function hideTooltip() {
+      document.getElementById('tooltip').style.display = 'none';
+    }
+
+    function filteredRecords(ignorePinnedDate = false) {
+      if (!state.raw) return [];
+      return state.raw.records.filter((r) => {
+        if (state.selectedHosts.size && !state.selectedHosts.has(r.host)) return false;
+        if (state.selectedSources.size && !state.selectedSources.has(r.source)) return false;
+        if (state.selectedModel !== 'ALL' && r.model !== state.selectedModel) return false;
+        if (!ignorePinnedDate && state.pinnedDate && r.date !== state.pinnedDate) return false;
+        return true;
+      });
+    }
+
+    function renderFilters() {
+      const { hosts, sources, models } = state.raw;
+
+      const hostWrap = document.getElementById('hostChips');
+      hostWrap.innerHTML = '';
+      const allHostChip = document.createElement('span');
+      allHostChip.className = 'chip' + (state.selectedHosts.size === 0 ? ' active' : '');
+      allHostChip.textContent = '全部';
+      allHostChip.onclick = () => { state.selectedHosts.clear(); updateAll(); };
+      hostWrap.appendChild(allHostChip);
+      for (const h of hosts) {
+        const c = document.createElement('span');
+        c.className = 'chip' + (state.selectedHosts.has(h) ? ' active' : '');
+        c.textContent = h;
+        c.onclick = () => {
+          if (state.selectedHosts.has(h)) state.selectedHosts.delete(h);
+          else state.selectedHosts.add(h);
+          updateAll();
+        };
+        hostWrap.appendChild(c);
+      }
+
+      const srcWrap = document.getElementById('sourceChips');
+      srcWrap.innerHTML = '';
+      const allSrcChip = document.createElement('span');
+      allSrcChip.className = 'chip' + (state.selectedSources.size === 0 ? ' active' : '');
+      allSrcChip.textContent = '全部';
+      allSrcChip.onclick = () => { state.selectedSources.clear(); updateAll(); };
+      srcWrap.appendChild(allSrcChip);
+      for (const s of ['antigravity', 'codex', 'claude']) {
+        if (!sources.includes(s) && state.raw.records.length > 0) {
+          // Still display the 3 core sources so user sees support
+        }
+        const c = document.createElement('span');
+        c.className = 'chip' + (state.selectedSources.has(s) ? ' active' : '');
+        c.textContent = s;
+        c.onclick = () => {
+          if (state.selectedSources.has(s)) state.selectedSources.delete(s);
+          else state.selectedSources.add(s);
+          updateAll();
+        };
+        srcWrap.appendChild(c);
+      }
+
+      const modelSel = document.getElementById('modelSelect');
+      const prevModel = state.selectedModel;
+      modelSel.innerHTML = '<option value="ALL">全部模型 (' + models.length + ')</option>';
+      for (const m of models) {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = m;
+        modelSel.appendChild(opt);
+      }
+      modelSel.value = models.includes(prevModel) ? prevModel : 'ALL';
+    }
+
+    function renderKPIs(recs) {
+      let total = 0, uncached = 0, cacheRead = 0, cacheWrite = 0, output = 0, reasoning = 0, calls = 0;
+      const days = new Set();
+      const hosts = new Set();
+      const models = new Set();
+
+      for (const r of recs) {
+        total += r.total || 0;
+        uncached += r.uncached_input || 0;
+        cacheRead += r.cache_read || 0;
+        cacheWrite += r.cache_write || 0;
+        output += r.output || 0;
+        reasoning += r.reasoning || 0;
+        calls += r.calls || 0;
+        days.add(r.date);
+        hosts.add(r.host);
+        models.add(r.model);
+      }
+      const net = uncached + cacheWrite + output;
+      const promptTotal = uncached + cacheRead + cacheWrite;
+      const cacheRate = promptTotal > 0 ? ((cacheRead / promptTotal) * 100).toFixed(1) : '0.0';
+      const avgDaily = days.size > 0 ? total / days.size : 0;
+
+      const cards = [
+        { title: '累计总 Token', val: fmtCompact(total), sub: `${fmtNum(total)} tokens` },
+        { title: '实际净消耗（不含缓存读）', val: fmtCompact(net), sub: `新增输入 ${fmtCompact(uncached)} · 输出 ${fmtCompact(output)}` },
+        { title: '缓存命中率 (Cache Read)', val: `${cacheRate}%`, sub: `命中 ${fmtCompact(cacheRead)} tokens` },
+        { title: '总输出 Token', val: fmtCompact(output), sub: `含思维链推理 ${fmtCompact(reasoning)}` },
+        { title: '总调用轮次 / 活跃天数', val: `${fmtNum(calls)} 次`, sub: `${days.size} 天活跃 · 日均 ${fmtCompact(avgDaily)}` },
+        { title: '覆盖电脑 / 模型数', val: `${hosts.size} 台 / ${models.size} 个`, sub: state.pinnedDate ? `当前锁定日期 ${state.pinnedDate}` : '当前筛选范围' },
+      ];
+
+      document.getElementById('kpiGrid').innerHTML = cards.map(c => `
+        <div class="kpi-card">
+          <div class="kpi-title">${c.title}</div>
+          <div class="kpi-val">${c.val}</div>
+          <div class="kpi-sub">${c.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function renderHeatmap(recsNoPin) {
+      const years = [...new Set(recsNoPin.map(r => r.date.slice(0, 4)))].sort();
+      if (!years.length) years.push(String(new Date().getFullYear()));
+      if (!state.year || !years.includes(state.year)) state.year = years[years.length - 1];
+
+      const yearTabs = document.getElementById('yearTabs');
+      yearTabs.innerHTML = years.map(y =>
+        `<button class="${y === state.year ? 'active' : ''}" data-yr="${y}">${y}</button>`
+      ).join('');
+      yearTabs.querySelectorAll('button').forEach(btn => {
+        btn.onclick = () => { state.year = btn.dataset.yr; updateAll(); };
+      });
+
+      const banner = document.getElementById('pinnedDateBanner');
+      if (state.pinnedDate) {
+        banner.classList.add('show');
+        document.getElementById('pinnedDateText').textContent = `已筛选日期：${state.pinnedDate}`;
+      } else {
+        banner.classList.remove('show');
+      }
+
+      const dayMap = new Map();
+      for (const r of recsNoPin) {
+        if (!r.date.startsWith(state.year + '-')) continue;
+        let entry = dayMap.get(r.date);
+        if (!entry) {
+          entry = { val: 0, total: 0, calls: 0, byModel: new Map(), byHost: new Map() };
+          dayMap.set(r.date, entry);
+        }
+        const v = metricVal(r);
+        entry.val += v;
+        entry.total += r.total || 0;
+        entry.calls += r.calls || 0;
+        entry.byModel.set(r.model, (entry.byModel.get(r.model) || 0) + v);
+        entry.byHost.set(r.host, (entry.byHost.get(r.host) || 0) + v);
+      }
+
+      const nonZero = [...dayMap.values()].map(d => d.val).filter(v => v > 0).sort((a, b) => a - b);
+      const q = (p) => nonZero.length ? nonZero[Math.min(nonZero.length - 1, Math.floor(nonZero.length * p))] : 0;
+      const t1 = q(0.25), t2 = q(0.5), t3 = q(0.75);
+
+      function levelColor(v) {
+        if (!v || v <= 0) return 'var(--heat-0)';
+        if (nonZero.length === 1) return 'var(--heat-4)';
+        if (v <= t1) return 'var(--heat-1)';
+        if (v <= t2) return 'var(--heat-2)';
+        if (v <= t3) return 'var(--heat-3)';
+        return 'var(--heat-4)';
+      }
+
+      const yr = Number(state.year);
+      const jan1 = new Date(yr, 0, 1);
+      const dec31 = new Date(yr, 11, 31);
+      const startOffset = (jan1.getDay() + 6) % 7; // Monday = 0
+      const cell = 13, gap = 3, step = cell + gap;
+      const leftPad = 30, topPad = 22;
+
+      const cells = [];
+      const monthLabels = [];
+      let lastMonth = -1;
+      let maxCol = 0;
+
+      for (let d = new Date(jan1); d <= dec31; d.setDate(d.getDate() + 1)) {
+        const dayOfYear = Math.round((d - jan1) / 86400000);
+        const idx = startOffset + dayOfYear;
+        const col = Math.floor(idx / 7);
+        const row = idx % 7;
+        maxCol = Math.max(maxCol, col);
+
+        const m = d.getMonth();
+        if (m !== lastMonth && d.getDate() <= 7) {
+          monthLabels.push({ col, text: `${m + 1}月` });
+          lastMonth = m;
+        }
+
+        const ds = `${yr}-${String(m + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const info = dayMap.get(ds);
+        const val = info ? info.val : 0;
+        const isPinned = state.pinnedDate === ds;
+        cells.push({
+          ds,
+          weekday: ['周日', '周一', '周二', '周三', '周四', '周五', '周六'][d.getDay()],
+          x: leftPad + col * step,
+          y: topPad + row * step,
+          fill: levelColor(val),
+          isPinned,
+          info,
+        });
+      }
+
+      const width = leftPad + (maxCol + 1) * step + 10;
+      const height = topPad + 7 * step + 6;
+      const weekNames = [{ r: 0, t: '一' }, { r: 2, t: '三' }, { r: 4, t: '五' }, { r: 6, t: '日' }];
+
+      let svg = `<svg width="${width}" height="${height}" style="display:block;min-width:${width}px">`;
+      for (const ml of monthLabels) {
+        svg += `<text x="${leftPad + ml.col * step}" y="14" fill="var(--text-muted)" font-size="11">${ml.text}</text>`;
+      }
+      for (const wn of weekNames) {
+        svg += `<text x="4" y="${topPad + wn.r * step + 10}" fill="var(--text-muted)" font-size="11">${wn.t}</text>`;
+      }
+      for (const c of cells) {
+        const stroke = c.isPinned ? 'stroke="var(--accent)" stroke-width="2"' : '';
+        svg += `<rect class="hm-cell" data-date="${c.ds}" data-wd="${c.weekday}" x="${c.x}" y="${c.y}" width="${cell}" height="${cell}" rx="3" fill="${c.fill}" ${stroke} style="cursor:pointer" />`;
+      }
+      svg += `</svg>`;
+
+      const container = document.getElementById('heatmapContainer');
+      container.innerHTML = svg;
+
+      let yrSum = 0;
+      for (const d of dayMap.values()) yrSum += d.val;
+      document.getElementById('heatmapSummary').textContent =
+        `${state.year} 年共 ${dayMap.size} 个活跃日，合计 ${metricLabel()}：${fmtCompact(yrSum)}（点击日期方格可下钻）`;
+
+      container.querySelectorAll('.hm-cell').forEach(rect => {
+        const ds = rect.dataset.date;
+        const wd = rect.dataset.wd;
+        const info = dayMap.get(ds);
+        rect.addEventListener('mousemove', (e) => {
+          if (!info) {
+            showTooltip(e, `<div class="tt-title">${ds} (${wd})</div><div>无记录</div>`);
+            return;
+          }
+          const topModels = [...info.byModel.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+          const hostsLine = [...info.byHost.entries()].map(([h, v]) => `${h}: ${fmtCompact(v)}`).join(' · ');
+          let html = `<div class="tt-title">${ds} (${wd})</div>`;
+          html += `<div class="tt-row"><span>${metricLabel()}</span><strong>${fmtNum(info.val)}</strong></div>`;
+          html += `<div class="tt-row"><span>调用轮次</span><span>${fmtNum(info.calls)} 次</span></div>`;
+          if (hostsLine) html += `<div style="color:#94a3b8;margin-top:3px;font-size:11px">${hostsLine}</div>`;
+          html += `<div class="tt-divider"></div>`;
+          for (const [m, v] of topModels) {
+            html += `<div class="tt-row"><span>${m}</span><span>${fmtCompact(v)}</span></div>`;
+          }
+          showTooltip(e, html);
+        });
+        rect.addEventListener('mouseleave', hideTooltip);
+        rect.addEventListener('click', () => {
+          state.pinnedDate = state.pinnedDate === ds ? null : ds;
+          updateAll();
+        });
+      });
+    }
+
+    function renderBarChart(recs) {
+      const container = document.getElementById('barChartContainer');
+      const legendEl = document.getElementById('barLegend');
+      if (!recs.length) {
+        container.innerHTML = `<div class="empty-state">当前筛选条件下暂无用量记录</div>`;
+        legendEl.innerHTML = '';
+        return;
+      }
+
+      const periodMap = new Map();
+      const groupTotals = new Map();
+
+      for (const r of recs) {
+        const pk = periodKey(r.date, state.granularity);
+        const gk = r[state.stackBy];
+        const v = metricVal(r);
+        if (!periodMap.has(pk)) periodMap.set(pk, new Map());
+        const gm = periodMap.get(pk);
+        gm.set(gk, (gm.get(gk) || 0) + v);
+        groupTotals.set(gk, (groupTotals.get(gk) || 0) + v);
+      }
+
+      const periods = [...periodMap.keys()].sort();
+      const groups = [...groupTotals.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]);
+      groups.forEach(g => getColor(g));
+
+      let maxSum = 0;
+      for (const gm of periodMap.values()) {
+        let s = 0;
+        for (const v of gm.values()) s += v;
+        if (s > maxSum) maxSum = s;
+      }
+      if (maxSum <= 0) maxSum = 1;
+
+      const height = 280;
+      const topPad = 18, bottomPad = 46, leftPad = 68, rightPad = 20;
+      const plotH = height - topPad - bottomPad;
+      const minBarStep = periods.length > 36 ? 22 : 42;
+      const width = Math.max(container.clientWidth || 900, leftPad + rightPad + periods.length * minBarStep);
+      const plotW = width - leftPad - rightPad;
+      const stepW = plotW / periods.length;
+      const barW = Math.max(8, Math.min(38, stepW * 0.62));
+
+      let svg = `<svg width="${width}" height="${height}" style="display:block">`;
+
+      // Grid lines
+      for (let i = 0; i <= 4; i++) {
+        const ratio = i / 4;
+        const y = topPad + plotH * (1 - ratio);
+        const labelVal = maxSum * ratio;
+        svg += `<line x1="${leftPad}" y1="${y}" x2="${width - rightPad}" y2="${y}" stroke="var(--border)" stroke-dasharray="3,3" />`;
+        svg += `<text x="${leftPad - 8}" y="${y + 4}" text-anchor="end" fill="var(--text-muted)" font-size="11">${fmtCompact(labelVal)}</text>`;
+      }
+
+      const labelEvery = Math.max(1, Math.ceil(periods.length / Math.floor(plotW / 72)));
+
+      periods.forEach((pk, idx) => {
+        const gm = periodMap.get(pk);
+        const cx = leftPad + idx * stepW + stepW / 2;
+        const x = cx - barW / 2;
+        let curY = topPad + plotH;
+
+        for (const g of groups) {
+          const val = gm.get(g) || 0;
+          if (val <= 0) continue;
+          const h = Math.max(1.5, (val / maxSum) * plotH);
+          curY -= h;
+          svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${h}" fill="${getColor(g)}" rx="2" />`;
+        }
+
+        // Invisible hover column
+        svg += `<rect class="bar-col" data-pk="${pk}" x="${leftPad + idx * stepW}" y="${topPad}" width="${stepW}" height="${plotH}" fill="transparent" style="cursor:pointer" />`;
+
+        if (idx % labelEvery === 0 || idx === periods.length - 1) {
+          const shortLbl = state.granularity === 'day' ? pk.slice(5) : pk;
+          svg += `<text x="${cx}" y="${topPad + plotH + 20}" text-anchor="middle" fill="var(--text-muted)" font-size="11">${shortLbl}</text>`;
+        }
+      });
+
+      svg += `</svg>`;
+      container.innerHTML = svg;
+
+      legendEl.innerHTML = groups.map(g => `
+        <span class="legend-item">
+          <span class="legend-swatch" style="background:${getColor(g)}"></span>
+          <span>${g} (${fmtCompact(groupTotals.get(g))})</span>
+        </span>
+      `).join('');
+
+      container.querySelectorAll('.bar-col').forEach(col => {
+        const pk = col.dataset.pk;
+        const gm = periodMap.get(pk);
+        col.addEventListener('mousemove', (e) => {
+          const entries = [...gm.entries()].sort((a, b) => b[1] - a[1]);
+          const sum = entries.reduce((acc, x) => acc + x[1], 0);
+          let html = `<div class="tt-title">${pk}</div>`;
+          html += `<div class="tt-row"><span>合计 ${metricLabel()}</span><strong>${fmtNum(sum)}</strong></div>`;
+          html += `<div class="tt-divider"></div>`;
+          for (const [k, v] of entries.slice(0, 8)) {
+            const pct = sum > 0 ? ((v / sum) * 100).toFixed(1) : '0.0';
+            html += `<div class="tt-row"><span><span style="display:inline-block;width:8px;height:8px;border-radius:2px;background:${getColor(k)};margin-right:5px"></span>${k}</span><span>${fmtCompact(v)} (${pct}%)</span></div>`;
+          }
+          showTooltip(e, html);
+        });
+        col.addEventListener('mouseleave', hideTooltip);
+      });
+    }
+
+    function renderTable(recs) {
+      const wrap = document.getElementById('tableContainer');
+      if (!recs.length) {
+        wrap.innerHTML = `<div class="empty-state">暂无明细数据</div>`;
+        return;
+      }
+
+      if (state.tableTab === 'model') {
+        const map = new Map();
+        let grand = 0;
+        for (const r of recs) {
+          const key = `${r.source}\t${r.model}`;
+          let row = map.get(key);
+          if (!row) {
+            row = { source: r.source, model: r.model, calls: 0, uncached: 0, cacheRead: 0, cacheWrite: 0, output: 0, reasoning: 0, total: 0, val: 0 };
+            map.set(key, row);
+          }
+          row.calls += r.calls || 0;
+          row.uncached += r.uncached_input || 0;
+          row.cacheRead += r.cache_read || 0;
+          row.cacheWrite += r.cache_write || 0;
+          row.output += r.output || 0;
+          row.reasoning += r.reasoning || 0;
+          row.total += r.total || 0;
+          row.val += metricVal(r);
+          grand += metricVal(r);
+        }
+        const rows = [...map.values()].sort((a, b) => b.val - a.val);
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>模型 / 来源</th>
+                <th>调用次数</th>
+                <th>新增输入</th>
+                <th>缓存读取</th>
+                <th>输出 (含推理)</th>
+                <th>缓存命中率</th>
+                <th>总 Token</th>
+                <th>当前口径占比</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => {
+                const prompt = r.uncached + r.cacheRead + r.cacheWrite;
+                const hit = prompt > 0 ? ((r.cacheRead / prompt) * 100).toFixed(1) + '%' : '-';
+                const pct = grand > 0 ? (r.val / grand) * 100 : 0;
+                return `<tr>
+                  <td><strong>${r.model}</strong><span class="badge badge-${r.source}">${r.source}</span></td>
+                  <td>${fmtNum(r.calls)}</td>
+                  <td>${fmtNum(r.uncached + r.cacheWrite)}</td>
+                  <td>${fmtNum(r.cacheRead)}</td>
+                  <td>${fmtNum(r.output)}${r.reasoning ? ` <span style="color:var(--text-muted);font-size:11px">(${fmtCompact(r.reasoning)})</span>` : ''}</td>
+                  <td>${hit}</td>
+                  <td><strong>${fmtNum(r.total)}</strong></td>
+                  <td><span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(1)}%"></span></span>${pct.toFixed(1)}%</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      } else if (state.tableTab === 'host') {
+        const map = new Map();
+        let grand = 0;
+        for (const r of recs) {
+          let row = map.get(r.host);
+          if (!row) {
+            row = { host: r.host, days: new Set(), models: new Set(), calls: 0, net: 0, cacheRead: 0, total: 0, val: 0 };
+            map.set(r.host, row);
+          }
+          row.days.add(r.date);
+          row.models.add(r.model);
+          row.calls += r.calls || 0;
+          row.net += (r.uncached_input || 0) + (r.cache_write || 0) + (r.output || 0);
+          row.cacheRead += r.cache_read || 0;
+          row.total += r.total || 0;
+          row.val += metricVal(r);
+          grand += metricVal(r);
+        }
+        const rows = [...map.values()].sort((a, b) => b.val - a.val);
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>电脑名称</th>
+                <th>最后同步时间</th>
+                <th>活跃天数</th>
+                <th>使用模型数</th>
+                <th>调用次数</th>
+                <th>实际净消耗</th>
+                <th>缓存读取</th>
+                <th>总 Token</th>
+                <th>占比</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => {
+                const meta = state.raw.host_meta?.[r.host] || {};
+                const pct = grand > 0 ? (r.val / grand) * 100 : 0;
+                const upd = meta.updated_at ? meta.updated_at.replace('T', ' ').slice(0, 16) : '-';
+                return `<tr>
+                  <td><strong>${r.host}</strong> <span style="color:var(--text-muted);font-size:11px">${meta.os || ''}</span></td>
+                  <td>${upd}</td>
+                  <td>${r.days.size} 天</td>
+                  <td>${r.models.size} 个</td>
+                  <td>${fmtNum(r.calls)}</td>
+                  <td>${fmtNum(r.net)}</td>
+                  <td>${fmtNum(r.cacheRead)}</td>
+                  <td><strong>${fmtNum(r.total)}</strong></td>
+                  <td><span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(1)}%"></span></span>${pct.toFixed(1)}%</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      } else {
+        const map = new Map();
+        let grand = 0;
+        for (const r of recs) {
+          const pk = periodKey(r.date, state.granularity);
+          let row = map.get(pk);
+          if (!row) {
+            row = { pk, calls: 0, uncached: 0, cacheRead: 0, output: 0, total: 0, val: 0 };
+            map.set(pk, row);
+          }
+          row.calls += r.calls || 0;
+          row.uncached += (r.uncached_input || 0) + (r.cache_write || 0);
+          row.cacheRead += r.cache_read || 0;
+          row.output += r.output || 0;
+          row.total += r.total || 0;
+          row.val += metricVal(r);
+          grand += metricVal(r);
+        }
+        const rows = [...map.values()].sort((a, b) => b.pk.localeCompare(a.pk));
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>周期 (${state.granularity.toUpperCase()})</th>
+                <th>调用次数</th>
+                <th>新增输入</th>
+                <th>缓存读取</th>
+                <th>输出</th>
+                <th>总 Token</th>
+                <th>占比</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => {
+                const pct = grand > 0 ? (r.val / grand) * 100 : 0;
+                return `<tr>
+                  <td><strong>${r.pk}</strong></td>
+                  <td>${fmtNum(r.calls)}</td>
+                  <td>${fmtNum(r.uncached)}</td>
+                  <td>${fmtNum(r.cacheRead)}</td>
+                  <td>${fmtNum(r.output)}</td>
+                  <td><strong>${fmtNum(r.total)}</strong></td>
+                  <td><span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(1)}%"></span></span>${pct.toFixed(1)}%</td>
+                </tr>`;
+              }).join('')}
+            </tbody>
+          </table>`;
+      }
+    }
+
+    function updateAll() {
+      renderFilters();
+      const recsNoPin = filteredRecords(true);
+      const recs = filteredRecords(false);
+      renderKPIs(recs);
+      renderHeatmap(recsNoPin);
+      renderBarChart(recs);
+      renderTable(recs);
+    }
+
+    function bindEvents() {
+      document.getElementById('modelSelect').onchange = (e) => {
+        state.selectedModel = e.target.value;
+        updateAll();
+      };
+      document.getElementById('metricSelect').onchange = (e) => {
+        state.metric = e.target.value;
+        updateAll();
+      };
+      document.getElementById('clearPinnedBtn').onclick = () => {
+        state.pinnedDate = null;
+        updateAll();
+      };
+      document.querySelectorAll('#granularityTabs button').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('#granularityTabs button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.granularity = btn.dataset.gran;
+          updateAll();
+        };
+      });
+      document.querySelectorAll('#stackByTabs button').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('#stackByTabs button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.stackBy = btn.dataset.stack;
+          updateAll();
+        };
+      });
+      document.querySelectorAll('#tableTabs button').forEach(btn => {
+        btn.onclick = () => {
+          document.querySelectorAll('#tableTabs button').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          state.tableTab = btn.dataset.tab;
+          updateAll();
+        };
+      });
+      document.getElementById('themeBtn').onclick = () => {
+        const html = document.documentElement;
+        html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
+      };
+      document.getElementById('exportCsvBtn').onclick = () => {
+        const recs = filteredRecords(false);
+        const header = ['date', 'host', 'source', 'model', 'calls', 'uncached_input', 'cache_read', 'cache_write', 'output', 'reasoning', 'total'];
+        const lines = [header.join(',')];
+        for (const r of recs) {
+          lines.push(header.map(k => JSON.stringify(r[k] ?? '')).join(','));
+        }
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = `ai-token-usage-${new Date().toISOString().slice(0, 10)}.csv`;
+        a.click();
+      };
+      window.addEventListener('resize', () => {
+        if (state.raw) renderBarChart(filteredRecords(false));
+      });
+    }
+
+    async function boot() {
+      bindEvents();
+      let data = null;
+      try {
+        const res = await fetch('./data/all.json?t=' + Date.now());
+        if (res.ok) data = await res.json();
+      } catch {}
+      if (!data && window.__AI_TOKEN_DATA__) {
+        data = window.__AI_TOKEN_DATA__;
+      }
+      if (!data) {
+        document.getElementById('metaSub').textContent = '未找到数据，请先运行 node scripts/sync.mjs';
+        return;
+      }
+      state.raw = data;
+      const genTime = data.generated_at ? new Date(data.generated_at).toLocaleString('zh-CN') : '-';
+      document.getElementById('metaSub').textContent =
+        `共接入 ${data.hosts.length} 台电脑 · ${data.models.length} 个模型 · 数据生成于 ${genTime}`;
+      updateAll();
+    }
+
+    boot();
+  </script>
+</body>
+</html>
