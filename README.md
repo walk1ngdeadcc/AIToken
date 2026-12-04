@@ -10,10 +10,10 @@
 2. 绑定远程地址并推送：
    ```bash
    cd ~/Desktop/project/AI-Token
-   git remote add origin <你的GitHub仓库地址>
+   git remote add origin https://github.com/walk1ngdeadcc/AIToken.git
    git push -u origin main
    ```
-3. 开启在线看板：进入 GitHub 仓库 **Settings → Pages**，**Source** 选 `Deploy from a branch`，分支选 `main`、目录选 **`/docs`**，点击 **Save**。
+3. 开启在线看板：进入 GitHub 仓库 **Settings → Pages**，**Source** 选 `Deploy from a branch`，分支选 `main`、目录选 **`/docs`**，点击 **Save**。部署完成后即可通过 `https://walk1ngdeadcc.github.io/AIToken/` 访问。
 
 ---
 
@@ -25,8 +25,8 @@
 
 1. **克隆仓库到本地**：
    ```bash
-   git clone <你的GitHub仓库地址>
-   cd AI-Token
+   git clone https://github.com/walk1ngdeadcc/AIToken.git
+   cd AIToken
    ```
 2. **命名本机并完成首次采集推送（二选一）**：
    * **方式 A：直接让 AI 跑（推荐）**
