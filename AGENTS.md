@@ -1,6 +1,14 @@
 # AI-Token — Agent Instructions
 
-本仓库用于汇总并可视化多台电脑上的 **Antigravity**、**Codex**、**Claude Code** Token 用量。
+本仓库用于汇总并可视化多台电脑上的 **Antigravity**、**Codex**、**Claude Code** 本地会话及 **DeepSeek 开放平台** 导出账单的 Token 用量。
+
+## 当用户提供 DeepSeek 导出的账单目录/CSV 时
+
+运行脱敏导入命令（会自动剥离 `user_id` 和 `api_key`，按日期幂等覆盖合并到 `data/imports/deepseek.json` 并重新构建看板数据）：
+```bash
+node scripts/import-deepseek.mjs <导出的目录或CSV路径...>
+```
+然后通过 `node scripts/sync.mjs`（或 `git add data docs/data && git commit && git push`）提交。
 
 ## 当用户要求“更新/同步 Token 用量”时
 

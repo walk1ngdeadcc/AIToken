@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const HOSTS_DIR = path.join(REPO_ROOT, 'data', 'hosts');
+const DEEPSEEK_IMPORT_PATH = path.join(REPO_ROOT, 'data', 'imports', 'deepseek.json');
 const LOCAL_STATE_DIR = path.join(os.homedir(), '.ai-token-tracker');
 const CONFIG_PATH = path.join(LOCAL_STATE_DIR, 'config.json');
 
@@ -84,6 +85,9 @@ function formatLocalISO(d = new Date()) {
 
 function addBucket(buckets, date, source, model, calls, uncached, cacheRead, cacheWrite, output, reasoning) {
   if (!date || !model) return;
+  if ((source === 'claude' || source === 'codex') && /^deepseek/i.test(model) && fs.existsSync(DEEPSEEK_IMPORT_PATH)) {
+    return;
+  }
   const total = uncached + cacheRead + cacheWrite + output;
   if (total <= 0 && calls <= 0) return;
   const key = `${date}\t${source}\t${model}`;

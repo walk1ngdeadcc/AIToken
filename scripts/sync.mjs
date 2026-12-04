@@ -43,8 +43,8 @@ const { host } = collectLocalUsage({ host: opts.host, rebuild: opts.rebuild });
 buildAllData();
 
 if (!opts.noGit && inGit) {
-  git(['add', 'data/hosts', 'docs/data']);
-  const status = git(['status', '--porcelain', 'data/hosts', 'docs/data']);
+  git(['add', 'data', 'docs/data']);
+  const status = git(['status', '--porcelain', 'data', 'docs/data']);
   if (!status) {
     console.log('\n[sync] Token data is already up to date (no changes to commit).');
   } else {

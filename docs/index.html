@@ -288,6 +288,7 @@
     .badge-antigravity { background: rgba(56, 189, 248, 0.16); color: #38bdf8; }
     .badge-codex { background: rgba(52, 211, 153, 0.16); color: #34d399; }
     .badge-claude { background: rgba(251, 146, 60, 0.16); color: #fb923c; }
+    .badge-deepseek { background: rgba(129, 140, 248, 0.18); color: #818cf8; }
     .bar-track {
       width: 90px;
       height: 7px;
@@ -553,10 +554,8 @@
       allSrcChip.textContent = '全部';
       allSrcChip.onclick = () => { state.selectedSources.clear(); updateAll(); };
       srcWrap.appendChild(allSrcChip);
-      for (const s of ['antigravity', 'codex', 'claude']) {
-        if (!sources.includes(s) && state.raw.records.length > 0) {
-          // Still display the 3 core sources so user sees support
-        }
+      const allSources = [...new Set(['antigravity', 'codex', 'claude', 'deepseek', ...sources])];
+      for (const s of allSources) {
         const c = document.createElement('span');
         c.className = 'chip' + (state.selectedSources.has(s) ? ' active' : '');
         c.textContent = s;

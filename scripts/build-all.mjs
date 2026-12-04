@@ -6,13 +6,18 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const HOSTS_DIR = path.join(REPO_ROOT, 'data', 'hosts');
+const IMPORTS_DIR = path.join(REPO_ROOT, 'data', 'imports');
 const DOCS_DATA_DIR = path.join(REPO_ROOT, 'docs', 'data');
 
 export function buildAllData() {
   fs.mkdirSync(DOCS_DATA_DIR, { recursive: true });
   const hostFiles = fs.existsSync(HOSTS_DIR)
-    ? fs.readdirSync(HOSTS_DIR).filter((f) => f.endsWith('.json')).sort()
+    ? fs.readdirSync(HOSTS_DIR).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(HOSTS_DIR, f))
     : [];
+  const importFiles = fs.existsSync(IMPORTS_DIR)
+    ? fs.readdirSync(IMPORTS_DIR).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(IMPORTS_DIR, f))
+    : [];
+  const allInputFiles = [...hostFiles, ...importFiles];
 
   const hosts = [];
   const hostMeta = {};
@@ -20,8 +25,8 @@ export function buildAllData() {
   const modelsSet = new Set();
   const records = [];
 
-  for (const file of hostFiles) {
-    const full = path.join(HOSTS_DIR, file);
+  for (const full of allInputFiles) {
+    const file = path.basename(full);
     let data;
     try {
       data = JSON.parse(fs.readFileSync(full, 'utf8'));

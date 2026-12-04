@@ -4,10 +4,11 @@
 
 ## 特性
 
-- **三端自动解析与口径对齐**：
+- **四端自动解析与口径对齐**：
   - **Antigravity**：扫描 `~/.gemini/antigravity*/brain/*/.system_generated/logs/transcript.jsonl`
   - **Codex**：扫描 `~/.codex/sessions/` 与 `~/.codex/archived_sessions/`（自动解压 `.jsonl.zst` 归档，兼容新旧 `token_usage_record` 与 `token_count` 格式，并自动拆分 `uncached_input` 防双倍计数）
   - **Claude Code**：扫描 `~/.claude/projects/` 与 `~/.config/claude/projects/`（自动对流式多块 `message.id` 去重，记录缓存读取与缓存写入）
+  - **DeepSeek API 账单导入**：通过 `node scripts/import-deepseek.mjs <导出的账单目录...>` 一键导入开放平台月度 CSV，自动剔除 `user_id` / `api_key` 等敏感字段，按日期幂等合并到 `data/imports/deepseek.json`（同时本地扫描器会自动跳过本地客户端中的 `deepseek-*` 模型，防止与云端账单重复累计）
 - **防冲突多电脑架构**：每台电脑仅维护 `data/hosts/<电脑名>.json`，汇总脚本自动生成 `docs/data/all.json` 与离线可用的 `docs/data/all.js`。
 - **防清理本地账本**：在本机 `~/.ai-token-tracker/` 记录已扫描会话摘要（不上传 Git），即便客户端后续清理旧日志，历史日期统计也不会丢失。
 - **多维可视化看板 (`docs/index.html`)**：
