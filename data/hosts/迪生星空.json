@@ -1,7 +1,7 @@
 {
   "host": "迪生星空",
   "os": "win32",
-  "updated_at": "2026-12-07T14:40:11+08:00",
+  "updated_at": "2026-12-10T11:43:50+08:00",
   "records": [
     {
       "date": "2026-06-08",
@@ -1747,13 +1747,13 @@
       "date": "2026-11-28",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 80,
-      "uncached_input": 328810,
-      "cache_read": 4184544,
+      "calls": 137,
+      "uncached_input": 565142,
+      "cache_read": 7515210,
       "cache_write": 0,
-      "output": 77161,
+      "output": 135009,
       "reasoning": 0,
-      "total": 4590515
+      "total": 8215361
     },
     {
       "date": "2026-11-28",
@@ -1795,13 +1795,13 @@
       "date": "2026-11-29",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 68,
-      "uncached_input": 351324,
-      "cache_read": 6709106,
+      "calls": 102,
+      "uncached_input": 526986,
+      "cache_read": 10063659,
       "cache_write": 0,
-      "output": 95568,
+      "output": 143352,
       "reasoning": 0,
-      "total": 7155998
+      "total": 10733997
     },
     {
       "date": "2026-11-29",
@@ -1891,13 +1891,13 @@
       "date": "2026-12-02",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 8,
-      "uncached_input": 135820,
-      "cache_read": 838602,
+      "calls": 16,
+      "uncached_input": 271640,
+      "cache_read": 1677204,
       "cache_write": 0,
-      "output": 7277,
+      "output": 14554,
       "reasoning": 0,
-      "total": 981699
+      "total": 1963398
     },
     {
       "date": "2026-12-02",
@@ -1939,13 +1939,13 @@
       "date": "2026-12-03",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 1,
-      "uncached_input": 129869,
+      "calls": 2,
+      "uncached_input": 259738,
       "cache_read": 0,
       "cache_write": 0,
-      "output": 906,
+      "output": 1812,
       "reasoning": 0,
-      "total": 130775
+      "total": 261550
     },
     {
       "date": "2026-12-03",
@@ -1999,13 +1999,13 @@
       "date": "2026-12-04",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 20,
-      "uncached_input": 484550,
-      "cache_read": 2522886,
+      "calls": 32,
+      "uncached_input": 796478,
+      "cache_read": 3982378,
       "cache_write": 0,
-      "output": 20510,
+      "output": 32569,
       "reasoning": 0,
-      "total": 3027946
+      "total": 4811425
     },
     {
       "date": "2026-12-04",
@@ -2059,25 +2059,25 @@
       "date": "2026-12-07",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 13,
-      "uncached_input": 480108,
-      "cache_read": 1418380,
+      "calls": 39,
+      "uncached_input": 836607,
+      "cache_read": 5297008,
       "cache_write": 0,
-      "output": 11481,
+      "output": 42086,
       "reasoning": 0,
-      "total": 1909969
+      "total": 6175701
     },
     {
       "date": "2026-12-07",
       "source": "antigravity",
       "model": "gemini-4-neon-medium",
-      "calls": 6,
-      "uncached_input": 112799,
-      "cache_read": 123542,
+      "calls": 24,
+      "uncached_input": 155138,
+      "cache_read": 481432,
       "cache_write": 0,
-      "output": 998,
+      "output": 6278,
       "reasoning": 0,
-      "total": 237339
+      "total": 642848
     },
     {
       "date": "2026-12-07",
@@ -2114,6 +2114,114 @@
       "output": 15983,
       "reasoning": 2468,
       "total": 15519447
+    },
+    {
+      "date": "2026-12-08",
+      "source": "antigravity",
+      "model": "gemini-4-neon-low",
+      "calls": 3,
+      "uncached_input": 477213,
+      "cache_read": 0,
+      "cache_write": 0,
+      "output": 3123,
+      "reasoning": 0,
+      "total": 480336
+    },
+    {
+      "date": "2026-12-08",
+      "source": "antigravity",
+      "model": "gemini-4-neon-medium",
+      "calls": 1,
+      "uncached_input": 87448,
+      "cache_read": 0,
+      "cache_write": 0,
+      "output": 120,
+      "reasoning": 0,
+      "total": 87568
+    },
+    {
+      "date": "2026-12-08",
+      "source": "codex",
+      "model": "codex-auto-review",
+      "calls": 2,
+      "uncached_input": 22764,
+      "cache_read": 30208,
+      "cache_write": 0,
+      "output": 388,
+      "reasoning": 240,
+      "total": 53360
+    },
+    {
+      "date": "2026-12-08",
+      "source": "codex",
+      "model": "gpt-6.2-sol",
+      "calls": 21,
+      "uncached_input": 179238,
+      "cache_read": 3666816,
+      "cache_write": 0,
+      "output": 3626,
+      "reasoning": 311,
+      "total": 3849680
+    },
+    {
+      "date": "2026-12-09",
+      "source": "antigravity",
+      "model": "gemini-4-neon-low",
+      "calls": 12,
+      "uncached_input": 665601,
+      "cache_read": 1278729,
+      "cache_write": 0,
+      "output": 14396,
+      "reasoning": 0,
+      "total": 1958726
+    },
+    {
+      "date": "2026-12-09",
+      "source": "codex",
+      "model": "codex-auto-review",
+      "calls": 2,
+      "uncached_input": 39643,
+      "cache_read": 48000,
+      "cache_write": 0,
+      "output": 208,
+      "reasoning": 54,
+      "total": 87851
+    },
+    {
+      "date": "2026-12-09",
+      "source": "codex",
+      "model": "gpt-6.2-sol",
+      "calls": 30,
+      "uncached_input": 579189,
+      "cache_read": 5472384,
+      "cache_write": 0,
+      "output": 7318,
+      "reasoning": 1061,
+      "total": 6058891
+    },
+    {
+      "date": "2026-12-10",
+      "source": "antigravity",
+      "model": "gemini-4-neon-low",
+      "calls": 5,
+      "uncached_input": 354694,
+      "cache_read": 516129,
+      "cache_write": 0,
+      "output": 4207,
+      "reasoning": 0,
+      "total": 875030
+    },
+    {
+      "date": "2026-12-10",
+      "source": "antigravity",
+      "model": "gemini-4-neon-medium",
+      "calls": 4,
+      "uncached_input": 34025,
+      "cache_read": 84295,
+      "cache_write": 0,
+      "output": 1102,
+      "reasoning": 0,
+      "total": 119422
     }
   ]
 }
