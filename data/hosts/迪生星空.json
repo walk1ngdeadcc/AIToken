@@ -1,7 +1,7 @@
 {
   "host": "迪生星空",
   "os": "win32",
-  "updated_at": "2026-12-10T15:37:20+08:00",
+  "updated_at": "2026-12-10T18:15:08+08:00",
   "records": [
     {
       "date": "2026-06-08",
@@ -2203,13 +2203,13 @@
       "date": "2026-12-10",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 21,
-      "uncached_input": 401714,
-      "cache_read": 3563075,
+      "calls": 40,
+      "uncached_input": 620763,
+      "cache_read": 7176837,
       "cache_write": 0,
-      "output": 19919,
+      "output": 41150,
       "reasoning": 0,
-      "total": 3984708
+      "total": 7838750
     },
     {
       "date": "2026-12-10",
@@ -2251,13 +2251,13 @@
       "date": "2026-12-10",
       "source": "codex",
       "model": "gpt-6.2-sol",
-      "calls": 18,
-      "uncached_input": 204201,
-      "cache_read": 3658624,
+      "calls": 50,
+      "uncached_input": 489356,
+      "cache_read": 11927936,
       "cache_write": 0,
-      "output": 3796,
-      "reasoning": 296,
-      "total": 3866621
+      "output": 16383,
+      "reasoning": 2202,
+      "total": 12433675
     }
   ]
 }
