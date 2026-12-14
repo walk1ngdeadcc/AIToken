@@ -212,19 +212,19 @@ const dashboardOverview = (() => {
   const names={codex:'Codex',deepseek:'DeepSeek',antigravity:'Antigravity',claude:'Claude Code'};
   const colors={codex:'series',deepseek:'second',antigravity:'third',claude:'fourth'};
   let counter, current=0;
-  return (records,metric,label,date)=>{
+  return (records,metric,label,date,formatVal,scopeHint)=>{
     const totals=new Map();
     for (const r of records) totals.set(r.source,(totals.get(r.source)||0)+metric(r));
     const rows=[...totals].sort((a,b)=>b[1]-a[1]);
     const sum=rows.reduce((n,row)=>n+row[1],0);
     byId('measure').textContent=label==='总 Token'?'累计 Token':label;
-    byId('scope').textContent=(date||'当前筛选范围')+(label==='总 Token'?' · 含缓存读取':'');
+    byId('scope').textContent=(date||'当前筛选范围')+(scopeHint ?? (label==='总 Token'?' · 含缓存读取':''));
     cancelAnimationFrame(counter);
     const start=performance.now(), from=current;
     function count(now) {
       const progress=enabled && from!==sum ? Math.min(1,Math.max(0,now-start)/520) : 1;
-      current=Math.round(sum+(from-sum)*(1-progress)**3);
-      byId('amount').textContent=current.toLocaleString('en-US');
+      current=sum+(from-sum)*(1-progress)**3;
+      byId('amount').textContent=formatVal ? formatVal(current) : Math.round(current).toLocaleString('en-US');
       if(progress<1) counter=requestAnimationFrame(count);
     }
     count(start);
@@ -242,7 +242,7 @@ const dashboardOverview = (() => {
       const dot=document.createElement('i'), number=document.createElement('b');
       dot.style.background=color;
       number.textContent=percent.toFixed(2)+'%';
-      item.title=value.toLocaleString();
+      item.title=formatVal ? formatVal(value) : Math.round(value).toLocaleString();
       item.append(dot,names[source]||source,number);
       list.append(item);
     }

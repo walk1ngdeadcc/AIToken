@@ -313,6 +313,7 @@
         <div class="meta-sub" id="metaSub">正在加载统计数据...</div>
       </div>
       <div class="header-actions">
+        <button id="currencyBtn" title="切换成本计价币种 ($ USD / ¥ CNY)">币种：$ USD</button>
         <button id="exportCsvBtn" title="导出当前筛选明细 CSV">导出 CSV</button>
         <select aria-label="选择主题" id="themeSelect">
           <option value="mint">A · 暗黑科技</option>
@@ -343,6 +344,7 @@
           <span class="filter-label">统计口径</span>
           <select id="metricSelect">
             <option value="total">总 Token（含缓存读取）</option>
+            <option value="cost">API 等值成本（官方单价折算）</option>
             <option value="net">净消耗 Token（新增输入 + 缓存写 + 输出）</option>
             <option value="output">输出 Token（含推理）</option>
             <option value="calls">调用次数（Turns）</option>
@@ -421,6 +423,7 @@
           <button data-tab="model" class="active">分模型排行</button>
           <button data-tab="host">分数据源对比</button>
           <button data-tab="period">分日期周期（日/周/月/年）</button>
+          <button data-tab="pricing">模型单价表</button>
         </div>
       </div>
       <div class="table-wrap" id="tableContainer"></div>
@@ -438,12 +441,52 @@
       '#4ade80', '#fbbf24'
     ];
 
+    const DEFAULT_PRICING = {
+      usd_to_cny: 7.25,
+      exact: {
+        'gpt-6.3-astra': { input: 8.0, cache_read: 0.4, cache_write: 10.0, output: 40.0, provider: 'OpenAI' },
+        'gpt-6.2-astra': { input: 8.0, cache_read: 0.4, cache_write: 10.0, output: 40.0, provider: 'OpenAI' },
+        'gpt-6-astra':   { input: 8.0, cache_read: 0.4, cache_write: 10.0, output: 40.0, provider: 'OpenAI' },
+        'gpt-6.2-sol':   { input: 2.0, cache_read: 0.1, cache_write: 2.5,  output: 10.0, provider: 'OpenAI' },
+        'gpt-6.1-sol':   { input: 2.0, cache_read: 0.1, cache_write: 2.5,  output: 10.0, provider: 'OpenAI' },
+        'gpt-6-sol':     { input: 2.0, cache_read: 0.1, cache_write: 2.5,  output: 10.0, provider: 'OpenAI' },
+        'gpt-6.1-terra': { input: 2.0, cache_read: 0.1, cache_write: 2.5,  output: 10.0, provider: 'OpenAI' },
+        'gpt-6-luna':    { input: 0.2, cache_read: 0.02, cache_write: 0.25, output: 1.0, provider: 'OpenAI' },
+        'gpt-5.6-sol':   { input: 5.0, cache_read: 0.5, cache_write: 6.25, output: 30.0, provider: 'OpenAI' },
+        'gpt-5.6-terra': { input: 2.0, cache_read: 0.2, cache_write: 2.5,  output: 12.0, provider: 'OpenAI' },
+        'gpt-5.6-luna':  { input: 0.2, cache_read: 0.02, cache_write: 0.25, output: 1.2, provider: 'OpenAI' },
+        'gpt-5.5':       { input: 5.0, cache_read: 0.5, cache_write: 6.25, output: 30.0, provider: 'OpenAI' },
+        'codex-auto-review': { input: 0.2, cache_read: 0.02, cache_write: 0.25, output: 1.2, provider: 'OpenAI' },
+        'deepseek-flash':               { input: 0.225, cache_read: 0.0045, cache_write: 0, output: 0.90, provider: 'DeepSeek' },
+        'deepseek-v4-flash':            { input: 0.14,  cache_read: 0.0028, cache_write: 0, output: 0.28, provider: 'DeepSeek' },
+        'deepseek-v4-flash-vision-exp': { input: 0.41,  cache_read: 0.0069, cache_write: 0, output: 1.65, provider: 'DeepSeek' },
+        'deepseek-v4-pro':              { input: 0.99,  cache_read: 0.033,  cache_write: 0, output: 2.97, provider: 'DeepSeek' },
+      },
+      prefixes: [
+        { prefix: 'gemini-4-carbon',   input: 4.0, cache_read: 0.2,   cache_write: 5.0,   output: 20.0, provider: 'Google' },
+        { prefix: 'gemini-4-neon',     input: 3.0, cache_read: 0.15,  cache_write: 3.75,  output: 15.0, provider: 'Google' },
+        { prefix: 'gemini-4-hydrogen', input: 1.5, cache_read: 0.075, cache_write: 1.875, output: 7.5,  provider: 'Google' },
+        { prefix: 'claude-opus-5-5',   input: 4.0, cache_read: 0.2,   cache_write: 5.0,   output: 20.0, provider: 'Anthropic' },
+        { prefix: 'claude-opus-5.5',   input: 4.0, cache_read: 0.2,   cache_write: 5.0,   output: 20.0, provider: 'Anthropic' },
+        { prefix: 'claude-sonnet-5-5', input: 2.0, cache_read: 0.1,   cache_write: 2.5,   output: 10.0, provider: 'Anthropic' },
+        { prefix: 'claude-sonnet-5.5', input: 2.0, cache_read: 0.1,   cache_write: 2.5,   output: 10.0, provider: 'Anthropic' },
+        { prefix: 'claude-opus-4',     input: 5.0, cache_read: 0.5,   cache_write: 6.25,  output: 25.0, provider: 'Anthropic' },
+        { prefix: 'claude-sonnet-4',   input: 3.0, cache_read: 0.3,   cache_write: 3.75,  output: 15.0, provider: 'Anthropic' },
+        { prefix: 'claude-haiku',      input: 0.8, cache_read: 0.08,  cache_write: 1.0,   output: 4.0,  provider: 'Anthropic' },
+        { prefix: 'gpt-6',             input: 2.0, cache_read: 0.1,   cache_write: 2.5,   output: 10.0, provider: 'OpenAI' },
+        { prefix: 'deepseek',          input: 0.225, cache_read: 0.0045, cache_write: 0,  output: 0.9,  provider: 'DeepSeek' },
+      ],
+    };
+
+    const savedCurrency = (() => { try { return localStorage.getItem('aitoken.currency'); } catch { return null; } })();
+
     const state = {
       raw: null,
       selectedHosts: new Set(),
       selectedSources: new Set(),
       selectedModel: 'ALL',
       metric: 'total',
+      currency: savedCurrency === 'CNY' ? 'CNY' : 'USD',
       year: null,
       pinnedDate: null,
       granularity: 'day',
@@ -479,11 +522,88 @@
       return '';
     }
 
+    function getPricingCfg() {
+      return state.raw?.pricing || DEFAULT_PRICING;
+    }
+
+    function fxRate() {
+      return Number(getPricingCfg().usd_to_cny) || 7.25;
+    }
+
+    function resolveModelRate(model) {
+      const cfg = getPricingCfg();
+      const key = String(model || '').trim();
+      if (cfg.exact && cfg.exact[key]) return { ...cfg.exact[key], matched: true };
+      const lower = key.toLowerCase();
+      if (cfg.exact) {
+        for (const [k, v] of Object.entries(cfg.exact)) {
+          if (k.toLowerCase() === lower) return { ...v, matched: true };
+        }
+      }
+      for (const p of cfg.prefixes || []) {
+        if (lower.startsWith(String(p.prefix).toLowerCase())) return { ...p, matched: true };
+      }
+      return { input: 2.0, cache_read: 0.2, cache_write: 2.5, output: 10.0, provider: 'Unknown', matched: false };
+    }
+
+    function recordCostUSD(r) {
+      if (typeof r.cost_cny === 'number' && r.cost_cny > 0) {
+        return r.cost_cny / fxRate();
+      }
+      const rate = resolveModelRate(r.model);
+      return (
+        ((r.uncached_input || 0) * (rate.input || 0) +
+          (r.cache_read || 0) * (rate.cache_read || 0) +
+          (r.cache_write || 0) * (rate.cache_write || 0) +
+          (r.output || 0) * (rate.output || 0)) /
+        1e6
+      );
+    }
+
+    function recordCost(r, curr = state.currency) {
+      if (typeof r.cost_cny === 'number' && r.cost_cny > 0) {
+        return curr === 'CNY' ? r.cost_cny : r.cost_cny / fxRate();
+      }
+      const usd = recordCostUSD(r);
+      return curr === 'CNY' ? usd * fxRate() : usd;
+    }
+
+    function recordCacheSavings(r, curr = state.currency) {
+      const rate = resolveModelRate(r.model);
+      const readSaved = (r.cache_read || 0) * Math.max(0, (rate.input || 0) - (rate.cache_read || 0));
+      const writeExtra = (r.cache_write || 0) * Math.max(0, (rate.cache_write || rate.input || 0) - (rate.input || 0));
+      const usd = Math.max(0, readSaved - writeExtra) / 1e6;
+      return curr === 'CNY' ? usd * fxRate() : usd;
+    }
+
+    function fmtMoney(val, curr = state.currency) {
+      const sym = curr === 'CNY' ? '¥' : '$';
+      const n = Number(val) || 0;
+      if (n === 0) return sym + '0.00';
+      if (n < 0.01) return sym + n.toFixed(4);
+      if (n >= 1000) return sym + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return sym + n.toFixed(2);
+    }
+
+    function fmtRate(usdPer1M, curr = state.currency) {
+      const v = curr === 'CNY' ? (usdPer1M || 0) * fxRate() : (usdPer1M || 0);
+      const sym = curr === 'CNY' ? '¥' : '$';
+      if (v === 0) return '-';
+      const digits = v < 0.1 ? 4 : v < 1 ? 3 : 2;
+      return sym + Number(v.toFixed(digits));
+    }
+
     function fmtCompact(n) {
+      if (state.metric === 'cost') return fmtMoney(n);
       if (state.metric === 'calls') return Math.round(n).toLocaleString();
       if (n >= 1e8) return (n / 1e8).toFixed(2) + ' 亿';
       if (n >= 1e4) return (n / 1e4).toFixed(1) + ' 万';
       return Math.round(n).toLocaleString();
+    }
+
+    function fmtMetricExact(n) {
+      if (state.metric === 'cost') return fmtMoney(n);
+      return Math.round(n || 0).toLocaleString();
     }
 
     function fmtNum(n) {
@@ -491,6 +611,7 @@
     }
 
     function metricVal(r) {
+      if (state.metric === 'cost') return recordCost(r);
       if (state.metric === 'net') return (r.uncached_input || 0) + (r.cache_write || 0) + (r.output || 0);
       if (state.metric === 'output') return r.output || 0;
       if (state.metric === 'calls') return r.calls || 0;
@@ -498,6 +619,7 @@
     }
 
     function metricLabel() {
+      if (state.metric === 'cost') return `API 等值成本 (${state.currency})`;
       if (state.metric === 'net') return '净消耗 Token';
       if (state.metric === 'output') return '输出 Token';
       if (state.metric === 'calls') return '调用次数';
@@ -611,8 +733,16 @@
       modelSel.value = models.includes(prevModel) ? prevModel : 'ALL';
     }
 
+    function fmtTokenCompact(n) {
+      if (n >= 1e8) return (n / 1e8).toFixed(2) + ' 亿';
+      if (n >= 1e4) return (n / 1e4).toFixed(1) + ' 万';
+      return Math.round(n).toLocaleString();
+    }
+
     function renderKPIs(recs) {
       let total = 0, uncached = 0, cacheRead = 0, cacheWrite = 0, output = 0, reasoning = 0, calls = 0;
+      let costPrimary = 0, costAlt = 0, savedPrimary = 0;
+      const altCurr = state.currency === 'USD' ? 'CNY' : 'USD';
       const days = new Set();
       const hosts = new Set();
       const models = new Set();
@@ -625,6 +755,9 @@
         output += r.output || 0;
         reasoning += r.reasoning || 0;
         calls += r.calls || 0;
+        costPrimary += recordCost(r, state.currency);
+        costAlt += recordCost(r, altCurr);
+        savedPrimary += recordCacheSavings(r, state.currency);
         days.add(r.date);
         hosts.add(r.host);
         models.add(r.model);
@@ -635,12 +768,12 @@
       const avgDaily = days.size > 0 ? total / days.size : 0;
 
       const cards = [
-        { title: '累计总 Token', val: fmtCompact(total), sub: `${fmtNum(total)} tokens` },
-        { title: '实际净消耗（不含缓存读）', val: fmtCompact(net), sub: `新增输入 ${fmtCompact(uncached)}` },
-        { title: '缓存命中率 (Cache Read)', val: `${cacheRate}%`, sub: `命中 ${fmtCompact(cacheRead)} tokens` },
-        { title: '总输出 Token', val: fmtCompact(output), sub: `含思维链推理 ${fmtCompact(reasoning)}` },
-        { title: '总调用轮次 / 活跃天数', val: `${fmtNum(calls)} 次`, sub: `${days.size} 天活跃 · 日均 ${fmtCompact(avgDaily)}` },
-        { title: '数据源 / 模型数', val: `${hosts.size} 个 / ${models.size} 个`, sub: state.pinnedDate ? `当前锁定日期 ${state.pinnedDate}` : '当前筛选范围' },
+        { title: '累计总 Token', val: fmtTokenCompact(total), sub: `${fmtNum(total)} tokens` },
+        { title: `API 等值总成本 (${state.currency})`, val: fmtMoney(costPrimary, state.currency), sub: `约 ${fmtMoney(costAlt, altCurr)} · 缓存省下 ${fmtMoney(savedPrimary, state.currency)}` },
+        { title: '实际净消耗（不含缓存读）', val: fmtTokenCompact(net), sub: `新增输入 ${fmtTokenCompact(uncached)}` },
+        { title: '缓存命中率 (Cache Read)', val: `${cacheRate}%`, sub: `命中 ${fmtTokenCompact(cacheRead)} tokens` },
+        { title: '总输出 Token', val: fmtTokenCompact(output), sub: `含思维链推理 ${fmtTokenCompact(reasoning)}` },
+        { title: '调用轮次 / 活跃度', val: `${fmtNum(calls)} 次`, sub: `${days.size} 天 · ${hosts.size} 数据源 / ${models.size} 模型 · 日均 ${fmtTokenCompact(avgDaily)}` },
       ];
 
       document.getElementById('kpiGrid').innerHTML = cards.map(c => `
@@ -678,12 +811,13 @@
         if (!r.date.startsWith(state.year + '-')) continue;
         let entry = dayMap.get(r.date);
         if (!entry) {
-          entry = { val: 0, total: 0, calls: 0, byModel: new Map(), byHost: new Map() };
+          entry = { val: 0, total: 0, cost: 0, calls: 0, byModel: new Map(), byHost: new Map() };
           dayMap.set(r.date, entry);
         }
         const v = metricVal(r);
         entry.val += v;
         entry.total += r.total || 0;
+        entry.cost += recordCost(r);
         entry.calls += r.calls || 0;
         entry.byModel.set(r.model, (entry.byModel.get(r.model) || 0) + v);
         entry.byHost.set(r.host, (entry.byHost.get(r.host) || 0) + v);
@@ -779,7 +913,10 @@
           const topModels = [...info.byModel.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
           const hostsLine = [...info.byHost.entries()].map(([h, v]) => `${h}: ${fmtCompact(v)}`).join(' · ');
           let html = `<div class="tt-title">${ds} (${wd})</div>`;
-          html += `<div class="tt-row"><span>${metricLabel()}</span><strong>${fmtNum(info.val)}</strong></div>`;
+          html += `<div class="tt-row"><span>${metricLabel()}</span><strong>${fmtMetricExact(info.val)}</strong></div>`;
+          if (state.metric !== 'cost') {
+            html += `<div class="tt-row"><span>折算成本</span><strong>${fmtMoney(info.cost)}</strong></div>`;
+          }
           html += `<div class="tt-row"><span>调用轮次</span><span>${fmtNum(info.calls)} 次</span></div>`;
           if (hostsLine) html += `<div style="color:#94a3b8;margin-top:3px;font-size:11px">${hostsLine}</div>`;
           html += `<div class="tt-divider"></div>`;
@@ -892,7 +1029,7 @@
           const entries = [...gm.entries()].sort((a, b) => b[1] - a[1]);
           const sum = entries.reduce((acc, x) => acc + x[1], 0);
           let html = `<div class="tt-title">${pk}</div>`;
-          html += `<div class="tt-row"><span>合计 ${metricLabel()}</span><strong>${fmtNum(sum)}</strong></div>`;
+          html += `<div class="tt-row"><span>合计 ${metricLabel()}</span><strong>${fmtMetricExact(sum)}</strong></div>`;
           html += `<div class="tt-divider"></div>`;
           for (const [k, v] of entries.slice(0, 8)) {
             const pct = sum > 0 ? ((v / sum) * 100).toFixed(1) : '0.0';
@@ -906,6 +1043,59 @@
 
     function renderTable(recs) {
       const wrap = document.getElementById('tableContainer');
+      if (state.tableTab === 'pricing') {
+        const usageByModel = new Map();
+        for (const r of recs) {
+          let u = usageByModel.get(r.model);
+          if (!u) {
+            u = { source: r.source, total: 0, cost: 0, hasBilledCny: false };
+            usageByModel.set(r.model, u);
+          }
+          u.total += r.total || 0;
+          u.cost += recordCost(r);
+          if (typeof r.cost_cny === 'number' && r.cost_cny > 0) u.hasBilledCny = true;
+        }
+        const allModels = [...new Set([...(state.raw?.models || []), ...usageByModel.keys()])];
+        const rows = allModels.map((m) => {
+          const rate = resolveModelRate(m);
+          const u = usageByModel.get(m) || { source: '', total: 0, cost: 0, hasBilledCny: false };
+          return { model: m, rate, ...u };
+        }).sort((a, b) => b.cost - a.cost || b.total - a.total || a.model.localeCompare(b.model));
+
+        const unitHeader = `每百万 (1M) Token (${state.currency})`;
+        wrap.innerHTML = `
+          <div style="font-size:12px;color:var(--text-muted);margin-bottom:10px;">
+            注：计价基准为各厂商官方 Standard API 公开单价（汇率 1 USD = ${fxRate()} CNY）；DeepSeek 账单导入数据优先采用 CSV 实付金额，订阅制客户端（Antigravity / Codex / Claude Code）按同等 API 用量折算等值成本。
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>模型 / 厂商</th>
+                <th>新增输入 (${unitHeader})</th>
+                <th>缓存读取 (${unitHeader})</th>
+                <th>缓存写入 (${unitHeader})</th>
+                <th>输出 (${unitHeader})</th>
+                <th>计费来源</th>
+                <th>当前筛选总 Token</th>
+                <th>当前筛选成本</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map(r => `<tr>
+                <td>${modelIconHtml(r.model)}<strong>${r.model}</strong> <span style="color:var(--text-muted);font-size:11px">${r.rate.provider || ''}</span></td>
+                <td>${fmtRate(r.rate.input)}</td>
+                <td>${fmtRate(r.rate.cache_read)}</td>
+                <td>${fmtRate(r.rate.cache_write)}</td>
+                <td>${fmtRate(r.rate.output)}</td>
+                <td><span style="color:var(--text-muted);font-size:12px">${r.hasBilledCny ? '实付账单 + 官方单价' : '官方标准 API 单价'}</span></td>
+                <td>${fmtNum(r.total)}</td>
+                <td><strong>${fmtMoney(r.cost)}</strong></td>
+              </tr>`).join('')}
+            </tbody>
+          </table>`;
+        return;
+      }
+
       if (!recs.length) {
         wrap.innerHTML = `<div class="empty-state">暂无明细数据</div>`;
         return;
@@ -918,7 +1108,7 @@
           const key = `${r.source}\t${r.model}`;
           let row = map.get(key);
           if (!row) {
-            row = { source: r.source, model: r.model, calls: 0, uncached: 0, cacheRead: 0, cacheWrite: 0, output: 0, reasoning: 0, total: 0, val: 0 };
+            row = { source: r.source, model: r.model, calls: 0, uncached: 0, cacheRead: 0, cacheWrite: 0, output: 0, reasoning: 0, total: 0, cost: 0, saved: 0, val: 0 };
             map.set(key, row);
           }
           row.calls += r.calls || 0;
@@ -928,6 +1118,8 @@
           row.output += r.output || 0;
           row.reasoning += r.reasoning || 0;
           row.total += r.total || 0;
+          row.cost += recordCost(r);
+          row.saved += recordCacheSavings(r);
           row.val += metricVal(r);
           grand += metricVal(r);
         }
@@ -943,6 +1135,8 @@
                 <th>输出 (含推理)</th>
                 <th>缓存命中率</th>
                 <th>总 Token</th>
+                <th>折算成本 (${state.currency})</th>
+                <th>缓存节省</th>
                 <th>当前口径占比</th>
               </tr>
             </thead>
@@ -956,9 +1150,11 @@
                   <td>${fmtNum(r.calls)}</td>
                   <td>${fmtNum(r.uncached + r.cacheWrite)}</td>
                   <td>${fmtNum(r.cacheRead)}</td>
-                  <td>${fmtNum(r.output)}${r.reasoning ? ` <span style="color:var(--text-muted);font-size:11px">(${fmtCompact(r.reasoning)})</span>` : ''}</td>
+                  <td>${fmtNum(r.output)}${r.reasoning ? ` <span style="color:var(--text-muted);font-size:11px">(${fmtTokenCompact(r.reasoning)})</span>` : ''}</td>
                   <td>${hit}</td>
-                  <td><strong>${fmtNum(r.total)}</strong></td>
+                  <td>${fmtNum(r.total)}</td>
+                  <td><strong>${fmtMoney(r.cost)}</strong></td>
+                  <td style="color:var(--accent)">${fmtMoney(r.saved)}</td>
                   <td><span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(1)}%"></span></span>${pct.toFixed(1)}%</td>
                 </tr>`;
               }).join('')}
@@ -970,7 +1166,7 @@
         for (const r of recs) {
           let row = map.get(r.host);
           if (!row) {
-            row = { host: r.host, days: new Set(), models: new Set(), calls: 0, net: 0, cacheRead: 0, total: 0, val: 0 };
+            row = { host: r.host, days: new Set(), models: new Set(), calls: 0, net: 0, cacheRead: 0, total: 0, cost: 0, saved: 0, val: 0 };
             map.set(r.host, row);
           }
           row.days.add(r.date);
@@ -979,6 +1175,8 @@
           row.net += (r.uncached_input || 0) + (r.cache_write || 0) + (r.output || 0);
           row.cacheRead += r.cache_read || 0;
           row.total += r.total || 0;
+          row.cost += recordCost(r);
+          row.saved += recordCacheSavings(r);
           row.val += metricVal(r);
           grand += metricVal(r);
         }
@@ -993,8 +1191,9 @@
                 <th>使用模型数</th>
                 <th>调用次数</th>
                 <th>实际净消耗</th>
-                <th>缓存读取</th>
                 <th>总 Token</th>
+                <th>折算成本 (${state.currency})</th>
+                <th>缓存节省</th>
                 <th>占比</th>
               </tr>
             </thead>
@@ -1010,8 +1209,9 @@
                   <td>${r.models.size} 个</td>
                   <td>${fmtNum(r.calls)}</td>
                   <td>${fmtNum(r.net)}</td>
-                  <td>${fmtNum(r.cacheRead)}</td>
-                  <td><strong>${fmtNum(r.total)}</strong></td>
+                  <td>${fmtNum(r.total)}</td>
+                  <td><strong>${fmtMoney(r.cost)}</strong></td>
+                  <td style="color:var(--accent)">${fmtMoney(r.saved)}</td>
                   <td><span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(1)}%"></span></span>${pct.toFixed(1)}%</td>
                 </tr>`;
               }).join('')}
@@ -1024,7 +1224,7 @@
           const pk = periodKey(r.date, state.granularity);
           let row = map.get(pk);
           if (!row) {
-            row = { pk, calls: 0, uncached: 0, cacheRead: 0, output: 0, total: 0, val: 0 };
+            row = { pk, calls: 0, uncached: 0, cacheRead: 0, output: 0, total: 0, cost: 0, val: 0 };
             map.set(pk, row);
           }
           row.calls += r.calls || 0;
@@ -1032,6 +1232,7 @@
           row.cacheRead += r.cache_read || 0;
           row.output += r.output || 0;
           row.total += r.total || 0;
+          row.cost += recordCost(r);
           row.val += metricVal(r);
           grand += metricVal(r);
         }
@@ -1046,6 +1247,7 @@
                 <th>缓存读取</th>
                 <th>输出</th>
                 <th>总 Token</th>
+                <th>折算成本 (${state.currency})</th>
                 <th>占比</th>
               </tr>
             </thead>
@@ -1058,7 +1260,8 @@
                   <td>${fmtNum(r.uncached)}</td>
                   <td>${fmtNum(r.cacheRead)}</td>
                   <td>${fmtNum(r.output)}</td>
-                  <td><strong>${fmtNum(r.total)}</strong></td>
+                  <td>${fmtNum(r.total)}</td>
+                  <td><strong>${fmtMoney(r.cost)}</strong></td>
                   <td><span class="bar-track"><span class="bar-fill" style="width:${pct.toFixed(1)}%"></span></span>${pct.toFixed(1)}%</td>
                 </tr>`;
               }).join('')}
@@ -1067,11 +1270,21 @@
       }
     }
 
+    function updateCurrencyBtn() {
+      const btn = document.getElementById('currencyBtn');
+      if (btn) btn.textContent = state.currency === 'CNY' ? '币种：¥ CNY' : '币种：$ USD';
+    }
+
     function updateAll() {
+      updateCurrencyBtn();
       renderFilters();
       const recsNoPin = filteredRecords(true);
       const recs = filteredRecords(false);
-      dashboardOverview(recs, metricVal, metricLabel(), state.pinnedDate);
+      const heroFmt = state.metric === 'cost' ? (v) => fmtMoney(v) : (v) => Math.round(v).toLocaleString('en-US');
+      const heroHint = state.metric === 'cost'
+        ? ` · 官方 API 标准单价折算 (1 USD ≈ ${fxRate()} CNY)`
+        : (state.metric === 'total' ? ' · 含缓存读取' : '');
+      dashboardOverview(recs, metricVal, metricLabel(), state.pinnedDate, heroFmt, heroHint);
       renderKPIs(recs);
       renderHeatmap(recsNoPin);
       renderBarChart(recs);
@@ -1079,6 +1292,11 @@
     }
 
     function bindEvents() {
+      document.getElementById('currencyBtn').onclick = () => {
+        state.currency = state.currency === 'USD' ? 'CNY' : 'USD';
+        try { localStorage.setItem('aitoken.currency', state.currency); } catch {}
+        updateAll();
+      };
       document.getElementById('modelSelect').onchange = (e) => {
         state.selectedModel = e.target.value;
         updateAll();
@@ -1117,10 +1335,15 @@
       });
       document.getElementById('exportCsvBtn').onclick = () => {
         const recs = filteredRecords(false);
-        const header = ['date', 'host', 'source', 'model', 'calls', 'uncached_input', 'cache_read', 'cache_write', 'output', 'reasoning', 'total'];
+        const header = ['date', 'host', 'source', 'model', 'calls', 'uncached_input', 'cache_read', 'cache_write', 'output', 'reasoning', 'total', 'estimated_cost_usd', 'estimated_cost_cny'];
         const lines = [header.join(',')];
         for (const r of recs) {
-          lines.push(header.map(k => JSON.stringify(r[k] ?? '')).join(','));
+          const rowObj = {
+            ...r,
+            estimated_cost_usd: Number(recordCost(r, 'USD').toFixed(6)),
+            estimated_cost_cny: Number(recordCost(r, 'CNY').toFixed(6)),
+          };
+          lines.push(header.map(k => JSON.stringify(rowObj[k] ?? '')).join(','));
         }
         const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8' });
         const a = document.createElement('a');

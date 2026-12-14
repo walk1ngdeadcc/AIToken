@@ -7,10 +7,19 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
 const HOSTS_DIR = path.join(REPO_ROOT, 'data', 'hosts');
 const IMPORTS_DIR = path.join(REPO_ROOT, 'data', 'imports');
+const PRICING_PATH = path.join(REPO_ROOT, 'data', 'pricing.json');
 const DOCS_DATA_DIR = path.join(REPO_ROOT, 'docs', 'data');
 
 export function buildAllData() {
   fs.mkdirSync(DOCS_DATA_DIR, { recursive: true });
+  let pricing = null;
+  if (fs.existsSync(PRICING_PATH)) {
+    try {
+      pricing = JSON.parse(fs.readFileSync(PRICING_PATH, 'utf8'));
+    } catch (err) {
+      console.warn(`[warn] Failed to parse pricing.json: ${err.message}`);
+    }
+  }
   const hostFiles = fs.existsSync(HOSTS_DIR)
     ? fs.readdirSync(HOSTS_DIR).filter((f) => f.endsWith('.json')).sort().map((f) => path.join(HOSTS_DIR, f))
     : [];
@@ -45,7 +54,7 @@ export function buildAllData() {
     for (const r of data.records || []) {
       sourcesSet.add(r.source);
       modelsSet.add(r.model);
-      records.push({
+      const rec = {
         date: r.date,
         host,
         source: r.source,
@@ -57,7 +66,11 @@ export function buildAllData() {
         output: r.output || 0,
         reasoning: r.reasoning || 0,
         total: r.total || 0,
-      });
+      };
+      if (typeof r.cost_cny === 'number' && r.cost_cny > 0) {
+        rec.cost_cny = r.cost_cny;
+      }
+      records.push(rec);
     }
   }
 
@@ -75,6 +88,7 @@ export function buildAllData() {
     sources: [...sourcesSet].sort(),
     models: [...modelsSet].sort(),
     host_meta: hostMeta,
+    pricing,
     records,
   };
 

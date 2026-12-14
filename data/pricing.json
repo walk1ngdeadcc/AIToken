@@ -1,0 +1,43 @@
+{
+  "updated_at": "2026-12-14",
+  "usd_to_cny": 7.25,
+  "note": "All rates are in USD per 1,000,000 tokens (Standard API tier, <=272K context). DeepSeek imported CSV records use exact billed cost_cny when available.",
+  "exact": {
+    "gpt-6.3-astra": { "input": 8.00, "cache_read": 0.40, "cache_write": 10.00, "output": 40.00, "provider": "OpenAI" },
+    "gpt-6.2-astra": { "input": 8.00, "cache_read": 0.40, "cache_write": 10.00, "output": 40.00, "provider": "OpenAI" },
+    "gpt-6-astra":   { "input": 8.00, "cache_read": 0.40, "cache_write": 10.00, "output": 40.00, "provider": "OpenAI" },
+    "gpt-6.2-sol":   { "input": 2.00, "cache_read": 0.10, "cache_write": 2.50,  "output": 10.00, "provider": "OpenAI" },
+    "gpt-6.1-sol":   { "input": 2.00, "cache_read": 0.10, "cache_write": 2.50,  "output": 10.00, "provider": "OpenAI" },
+    "gpt-6-sol":     { "input": 2.00, "cache_read": 0.10, "cache_write": 2.50,  "output": 10.00, "provider": "OpenAI" },
+    "gpt-6.1-terra": { "input": 2.00, "cache_read": 0.10, "cache_write": 2.50,  "output": 10.00, "provider": "OpenAI" },
+    "gpt-6-luna":    { "input": 0.20, "cache_read": 0.02, "cache_write": 0.25,  "output": 1.00,  "provider": "OpenAI" },
+    "gpt-5.6-sol":   { "input": 5.00, "cache_read": 0.50, "cache_write": 6.25,  "output": 30.00, "provider": "OpenAI" },
+    "gpt-5.6-terra": { "input": 2.00, "cache_read": 0.20, "cache_write": 2.50,  "output": 12.00, "provider": "OpenAI" },
+    "gpt-5.6-luna":  { "input": 0.20, "cache_read": 0.02, "cache_write": 0.25,  "output": 1.20,  "provider": "OpenAI" },
+    "gpt-5.5":       { "input": 5.00, "cache_read": 0.50, "cache_write": 6.25,  "output": 30.00, "provider": "OpenAI" },
+    "codex-auto-review": { "input": 0.20, "cache_read": 0.02, "cache_write": 0.25, "output": 1.20, "provider": "OpenAI" },
+
+    "deepseek-flash":               { "input": 0.225, "cache_read": 0.0045, "cache_write": 0, "output": 0.90, "provider": "DeepSeek" },
+    "deepseek-v4-flash":            { "input": 0.14,  "cache_read": 0.0028, "cache_write": 0, "output": 0.28, "provider": "DeepSeek" },
+    "deepseek-v4-flash-vision-exp": { "input": 0.41,  "cache_read": 0.0069, "cache_write": 0, "output": 1.65, "provider": "DeepSeek" },
+    "deepseek-v4-pro":              { "input": 0.99,  "cache_read": 0.033,  "cache_write": 0, "output": 2.97, "provider": "DeepSeek" }
+  },
+  "prefixes": [
+    { "prefix": "gemini-4-carbon",   "input": 4.00, "cache_read": 0.20,  "cache_write": 5.00,  "output": 20.00, "provider": "Google" },
+    { "prefix": "gemini-4-neon",     "input": 3.00, "cache_read": 0.15,  "cache_write": 3.75,  "output": 15.00, "provider": "Google" },
+    { "prefix": "gemini-4-hydrogen", "input": 1.50, "cache_read": 0.075, "cache_write": 1.875, "output": 7.50,  "provider": "Google" },
+    { "prefix": "claude-opus-5-5",   "input": 4.00, "cache_read": 0.20,  "cache_write": 5.00,  "output": 20.00, "provider": "Anthropic" },
+    { "prefix": "claude-opus-5.5",   "input": 4.00, "cache_read": 0.20,  "cache_write": 5.00,  "output": 20.00, "provider": "Anthropic" },
+    { "prefix": "claude-sonnet-5-5", "input": 2.00, "cache_read": 0.10,  "cache_write": 2.50,  "output": 10.00, "provider": "Anthropic" },
+    { "prefix": "claude-sonnet-5.5", "input": 2.00, "cache_read": 0.10,  "cache_write": 2.50,  "output": 10.00, "provider": "Anthropic" },
+    { "prefix": "claude-opus-4",     "input": 5.00, "cache_read": 0.50,  "cache_write": 6.25,  "output": 25.00, "provider": "Anthropic" },
+    { "prefix": "claude-sonnet-4",   "input": 3.00, "cache_read": 0.30,  "cache_write": 3.75,  "output": 15.00, "provider": "Anthropic" },
+    { "prefix": "claude-haiku",      "input": 0.80, "cache_read": 0.08,  "cache_write": 1.00,  "output": 4.00,  "provider": "Anthropic" },
+    { "prefix": "gpt-6.3-astra",     "input": 8.00, "cache_read": 0.40,  "cache_write": 10.00, "output": 40.00, "provider": "OpenAI" },
+    { "prefix": "gpt-6.2-astra",     "input": 8.00, "cache_read": 0.40,  "cache_write": 10.00, "output": 40.00, "provider": "OpenAI" },
+    { "prefix": "gpt-6.2-sol",       "input": 2.00, "cache_read": 0.10,  "cache_write": 2.50,  "output": 10.00, "provider": "OpenAI" },
+    { "prefix": "gpt-6",             "input": 2.00, "cache_read": 0.10,  "cache_write": 2.50,  "output": 10.00, "provider": "OpenAI" },
+    { "prefix": "deepseek-reasoner", "input": 0.55, "cache_read": 0.14,  "cache_write": 0,     "output": 2.19,  "provider": "DeepSeek" },
+    { "prefix": "deepseek",          "input": 0.225,"cache_read": 0.0045,"cache_write": 0,     "output": 0.90,  "provider": "DeepSeek" }
+  ]
+}
