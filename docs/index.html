@@ -1,44 +1,10 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="mint">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AI Token Usage Dashboard</title>
   <style>
-    :root {
-      --bg: #0b0f17;
-      --bg-card: #121826;
-      --bg-elevated: #1a2234;
-      --bg-hover: #232e45;
-      --border: #243049;
-      --text: #e6edf7;
-      --text-muted: #8b9bb4;
-      --accent: #38bdf8;
-      --accent-soft: rgba(56, 189, 248, 0.14);
-      --heat-0: #161f30;
-      --heat-1: #0e4429;
-      --heat-2: #006d32;
-      --heat-3: #26a641;
-      --heat-4: #39d353;
-      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
-    }
-    [data-theme="light"] {
-      --bg: #f4f6fb;
-      --bg-card: #ffffff;
-      --bg-elevated: #eef2f9;
-      --bg-hover: #e2e8f3;
-      --border: #d8e0ee;
-      --text: #0f172a;
-      --text-muted: #5b6b84;
-      --accent: #0284c7;
-      --accent-soft: rgba(2, 132, 199, 0.12);
-      --heat-0: #ebedf0;
-      --heat-1: #9be9a8;
-      --heat-2: #40c463;
-      --heat-3: #30a14e;
-      --heat-4: #216e39;
-      --shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -337,6 +303,7 @@
     .tt-divider { border-top: 1px solid rgba(148, 163, 184, 0.2); margin: 5px 0; }
     .empty-state { text-align: center; padding: 40px 20px; color: var(--text-muted); font-size: 14px; }
   </style>
+  <link rel="stylesheet" href="./themes.css">
 </head>
 <body>
   <div class="container">
@@ -347,18 +314,25 @@
       </div>
       <div class="header-actions">
         <button id="exportCsvBtn" title="导出当前筛选明细 CSV">导出 CSV</button>
-        <button id="themeBtn">切换浅色/深色</button>
+        <select aria-label="选择主题" id="themeSelect">
+          <option value="mint">A · 暗黑科技</option>
+          <option value="neon">B · 赛博朋克</option>
+          <option value="glass">C · 极简玻璃</option>
+          <option value="hud">D · 贾维斯</option>
+          <option value="space">E · 星际宇宙</option>
+        </select>
+        <button id="motionBtn">暂停动效</button>
       </div>
     </header>
 
     <section class="card">
       <div class="filters-grid">
         <div class="filter-group">
-          <span class="filter-label">电脑</span>
+          <span class="filter-label">数据源</span>
           <div id="hostChips" class="filter-group"></div>
         </div>
         <div class="filter-group">
-          <span class="filter-label">来源</span>
+          <span class="filter-label">平台</span>
           <div id="sourceChips" class="filter-group"></div>
         </div>
         <div class="filter-group">
@@ -377,6 +351,20 @@
       </div>
     </section>
 
+    <div class="overview">
+      <section class="card hero">
+        <canvas id="scene" aria-hidden="true"></canvas>
+        <div class="hero-copy">
+          <div id="measure"></div>
+          <strong id="amount"></strong>
+          <div id="scope"></div>
+        </div>
+      </section>
+      <section class="card share">
+        <div class="section-title">平台占比</div>
+        <div id="distribution"></div>
+      </section>
+    </div>
     <section class="kpi-grid" id="kpiGrid"></section>
 
     <section class="card">
@@ -417,8 +405,8 @@
           </div>
           <div class="seg-group" id="stackByTabs">
             <button data-stack="model" class="active">按模型堆叠</button>
-            <button data-stack="host">按电脑堆叠</button>
-            <button data-stack="source">按来源堆叠</button>
+            <button data-stack="host">按数据源堆叠</button>
+            <button data-stack="source">按平台堆叠</button>
           </div>
         </div>
       </div>
@@ -431,7 +419,7 @@
         <div class="section-title">分类汇总明细</div>
         <div class="seg-group" id="tableTabs">
           <button data-tab="model" class="active">分模型排行</button>
-          <button data-tab="host">分电脑对比</button>
+          <button data-tab="host">分数据源对比</button>
           <button data-tab="period">分日期周期（日/周/月/年）</button>
         </div>
       </div>
@@ -441,10 +429,11 @@
 
   <div id="tooltip"></div>
 
+  <script src="./themes.js"></script>
   <script src="./data/all.js"></script>
   <script>
     const PALETTE = [
-      '#38bdf8', '#34d399', '#a78bfa', '#fb923c', '#f472b6',
+      'var(--series)', 'var(--second)', 'var(--third)', 'var(--fourth)', '#f472b6',
       '#facc15', '#60a5fa', '#2dd4bf', '#f87171', '#c084fc',
       '#4ade80', '#fbbf24'
     ];
@@ -647,11 +636,11 @@
 
       const cards = [
         { title: '累计总 Token', val: fmtCompact(total), sub: `${fmtNum(total)} tokens` },
-        { title: '实际净消耗（不含缓存读）', val: fmtCompact(net), sub: `新增输入 ${fmtCompact(uncached)} · 输出 ${fmtCompact(output)}` },
+        { title: '实际净消耗（不含缓存读）', val: fmtCompact(net), sub: `新增输入 ${fmtCompact(uncached)}` },
         { title: '缓存命中率 (Cache Read)', val: `${cacheRate}%`, sub: `命中 ${fmtCompact(cacheRead)} tokens` },
         { title: '总输出 Token', val: fmtCompact(output), sub: `含思维链推理 ${fmtCompact(reasoning)}` },
         { title: '总调用轮次 / 活跃天数', val: `${fmtNum(calls)} 次`, sub: `${days.size} 天活跃 · 日均 ${fmtCompact(avgDaily)}` },
-        { title: '覆盖电脑 / 模型数', val: `${hosts.size} 台 / ${models.size} 个`, sub: state.pinnedDate ? `当前锁定日期 ${state.pinnedDate}` : '当前筛选范围' },
+        { title: '数据源 / 模型数', val: `${hosts.size} 个 / ${models.size} 个`, sub: state.pinnedDate ? `当前锁定日期 ${state.pinnedDate}` : '当前筛选范围' },
       ];
 
       document.getElementById('kpiGrid').innerHTML = cards.map(c => `
@@ -757,7 +746,7 @@
       const height = topPad + 7 * step + 6;
       const weekNames = [{ r: 0, t: '一' }, { r: 2, t: '三' }, { r: 4, t: '五' }, { r: 6, t: '日' }];
 
-      let svg = `<svg width="${width}" height="${height}" style="display:block;min-width:${width}px">`;
+      let svg = `<svg width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" style="display:block;width:100%;height:auto;min-width:${width}px">`;
       for (const ml of monthLabels) {
         svg += `<text x="${leftPad + ml.col * step}" y="14" fill="var(--text-muted)" font-size="11">${ml.text}</text>`;
       }
@@ -766,7 +755,7 @@
       }
       for (const c of cells) {
         const stroke = c.isPinned ? 'stroke="var(--accent)" stroke-width="2"' : '';
-        svg += `<rect class="hm-cell" data-date="${c.ds}" data-wd="${c.weekday}" x="${c.x}" y="${c.y}" width="${cell}" height="${cell}" rx="3" fill="${c.fill}" ${stroke} style="cursor:pointer" />`;
+        svg += `<rect class="hm-cell" data-date="${c.ds}" data-wd="${c.weekday}" x="${c.x}" y="${c.y}" width="${cell}" height="${cell}" rx="3" fill="${c.fill}" ${stroke} style="cursor:pointer;animation-delay:${c.x / 3}ms" />`;
       }
       svg += `</svg>`;
 
@@ -874,7 +863,7 @@
           if (val <= 0) continue;
           const h = Math.max(1.5, (val / maxSum) * plotH);
           curY -= h;
-          svg += `<rect x="${x}" y="${curY}" width="${barW}" height="${h}" fill="${getColor(g)}" rx="2" />`;
+          svg += `<rect class="segment" style="transform-origin:0 ${topPad+plotH}px" x="${x}" y="${curY}" width="${barW}" height="${h}" fill="${getColor(g)}" rx="2" />`;
         }
 
         // Invisible hover column
@@ -947,7 +936,7 @@
           <table>
             <thead>
               <tr>
-                <th>模型 / 来源</th>
+                <th>模型 / 平台</th>
                 <th>调用次数</th>
                 <th>新增输入</th>
                 <th>缓存读取</th>
@@ -998,7 +987,7 @@
           <table>
             <thead>
               <tr>
-                <th>电脑名称</th>
+                <th>数据源名称</th>
                 <th>最后同步时间</th>
                 <th>活跃天数</th>
                 <th>使用模型数</th>
@@ -1082,6 +1071,7 @@
       renderFilters();
       const recsNoPin = filteredRecords(true);
       const recs = filteredRecords(false);
+      dashboardOverview(recs, metricVal, metricLabel(), state.pinnedDate);
       renderKPIs(recs);
       renderHeatmap(recsNoPin);
       renderBarChart(recs);
@@ -1125,10 +1115,6 @@
           updateAll();
         };
       });
-      document.getElementById('themeBtn').onclick = () => {
-        const html = document.documentElement;
-        html.dataset.theme = html.dataset.theme === 'dark' ? 'light' : 'dark';
-      };
       document.getElementById('exportCsvBtn').onclick = () => {
         const recs = filteredRecords(false);
         const header = ['date', 'host', 'source', 'model', 'calls', 'uncached_input', 'cache_read', 'cache_write', 'output', 'reasoning', 'total'];
@@ -1164,7 +1150,7 @@
       state.raw = data;
       const genTime = data.generated_at ? new Date(data.generated_at).toLocaleString('zh-CN') : '-';
       document.getElementById('metaSub').textContent =
-        `共接入 ${data.hosts.length} 台电脑 · ${data.models.length} 个模型 · 数据生成于 ${genTime}`;
+        `共接入 ${data.hosts.length} 个数据源 · ${data.models.length} 个模型 · 数据生成于 ${genTime}`;
       updateAll();
     }
 
