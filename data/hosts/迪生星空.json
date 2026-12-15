@@ -1,7 +1,7 @@
 {
   "host": "迪生星空",
   "os": "win32",
-  "updated_at": "2026-12-14T18:15:13+08:00",
+  "updated_at": "2026-12-15T18:15:16+08:00",
   "records": [
     {
       "date": "2026-06-08",
@@ -2390,6 +2390,66 @@
       "output": 22703,
       "reasoning": 245,
       "total": 3434955
+    },
+    {
+      "date": "2026-12-15",
+      "source": "antigravity",
+      "model": "gemini-4-neon-high",
+      "calls": 10,
+      "uncached_input": 77779,
+      "cache_read": 162969,
+      "cache_write": 0,
+      "output": 18488,
+      "reasoning": 0,
+      "total": 259236
+    },
+    {
+      "date": "2026-12-15",
+      "source": "antigravity",
+      "model": "gemini-4-neon-low",
+      "calls": 2,
+      "uncached_input": 167589,
+      "cache_read": 163336,
+      "cache_write": 0,
+      "output": 1740,
+      "reasoning": 0,
+      "total": 332665
+    },
+    {
+      "date": "2026-12-15",
+      "source": "codex",
+      "model": "codex-auto-review",
+      "calls": 11,
+      "uncached_input": 97195,
+      "cache_read": 423129,
+      "cache_write": 0,
+      "output": 1517,
+      "reasoning": 695,
+      "total": 521841
+    },
+    {
+      "date": "2026-12-15",
+      "source": "codex",
+      "model": "gpt-6.2-sol",
+      "calls": 74,
+      "uncached_input": 711584,
+      "cache_read": 26082077,
+      "cache_write": 0,
+      "output": 23985,
+      "reasoning": 8315,
+      "total": 26817646
+    },
+    {
+      "date": "2026-12-15",
+      "source": "codex",
+      "model": "gpt-6.3-astra",
+      "calls": 18,
+      "uncached_input": 35955,
+      "cache_read": 760998,
+      "cache_write": 0,
+      "output": 3608,
+      "reasoning": 22,
+      "total": 800561
     }
   ]
 }
