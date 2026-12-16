@@ -1,7 +1,7 @@
 {
   "host": "迪生星空",
   "os": "win32",
-  "updated_at": "2026-12-15T18:15:16+08:00",
+  "updated_at": "2026-12-16T18:15:12+08:00",
   "records": [
     {
       "date": "2026-06-08",
@@ -2407,13 +2407,13 @@
       "date": "2026-12-15",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 2,
-      "uncached_input": 167589,
-      "cache_read": 163336,
+      "calls": 3,
+      "uncached_input": 170114,
+      "cache_read": 327464,
       "cache_write": 0,
-      "output": 1740,
+      "output": 2685,
       "reasoning": 0,
-      "total": 332665
+      "total": 500263
     },
     {
       "date": "2026-12-15",
@@ -2450,6 +2450,66 @@
       "output": 3608,
       "reasoning": 22,
       "total": 800561
+    },
+    {
+      "date": "2026-12-16",
+      "source": "antigravity",
+      "model": "gemini-4-neon-low",
+      "calls": 9,
+      "uncached_input": 416320,
+      "cache_read": 1604241,
+      "cache_write": 0,
+      "output": 4311,
+      "reasoning": 0,
+      "total": 2024872
+    },
+    {
+      "date": "2026-12-16",
+      "source": "antigravity",
+      "model": "gemini-4-neon-medium",
+      "calls": 3,
+      "uncached_input": 240554,
+      "cache_read": 465892,
+      "cache_write": 0,
+      "output": 2118,
+      "reasoning": 0,
+      "total": 708564
+    },
+    {
+      "date": "2026-12-16",
+      "source": "codex",
+      "model": "codex-auto-review",
+      "calls": 20,
+      "uncached_input": 267810,
+      "cache_read": 999567,
+      "cache_write": 0,
+      "output": 2169,
+      "reasoning": 1092,
+      "total": 1269546
+    },
+    {
+      "date": "2026-12-16",
+      "source": "codex",
+      "model": "gpt-6.2-sol",
+      "calls": 19,
+      "uncached_input": 768255,
+      "cache_read": 6740661,
+      "cache_write": 0,
+      "output": 6666,
+      "reasoning": 2148,
+      "total": 7515582
+    },
+    {
+      "date": "2026-12-16",
+      "source": "codex",
+      "model": "gpt-6.3-astra",
+      "calls": 123,
+      "uncached_input": 209870,
+      "cache_read": 8472963,
+      "cache_write": 0,
+      "output": 51210,
+      "reasoning": 772,
+      "total": 8734043
     }
   ]
 }

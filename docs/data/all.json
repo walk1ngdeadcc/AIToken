@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T10:15:16.313Z",
+  "generated_at": "2026-12-16T10:15:12.213Z",
   "hosts": [
     "DeepSeek-API",
     "MacBookPro",
@@ -45,14 +45,270 @@
     },
     "迪生星空": {
       "os": "win32",
-      "updated_at": "2026-12-15T18:15:16+08:00",
-      "record_count": 204
+      "updated_at": "2026-12-16T18:15:12+08:00",
+      "record_count": 209
     },
     "DeepSeek-API": {
       "os": "cloud",
       "updated_at": "2026-12-04T21:59:47.672Z",
       "record_count": 43
     }
+  },
+  "pricing": {
+    "updated_at": "2026-12-14",
+    "usd_to_cny": 7.25,
+    "note": "All rates are in USD per 1,000,000 tokens (Standard API tier, <=272K context). DeepSeek imported CSV records use exact billed cost_cny when available.",
+    "exact": {
+      "gpt-6.3-astra": {
+        "input": 8,
+        "cache_read": 0.4,
+        "cache_write": 10,
+        "output": 40,
+        "provider": "OpenAI"
+      },
+      "gpt-6.2-astra": {
+        "input": 8,
+        "cache_read": 0.4,
+        "cache_write": 10,
+        "output": 40,
+        "provider": "OpenAI"
+      },
+      "gpt-6-astra": {
+        "input": 8,
+        "cache_read": 0.4,
+        "cache_write": 10,
+        "output": 40,
+        "provider": "OpenAI"
+      },
+      "gpt-6.2-sol": {
+        "input": 2,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "output": 10,
+        "provider": "OpenAI"
+      },
+      "gpt-6.1-sol": {
+        "input": 2,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "output": 10,
+        "provider": "OpenAI"
+      },
+      "gpt-6-sol": {
+        "input": 2,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "output": 10,
+        "provider": "OpenAI"
+      },
+      "gpt-6.1-terra": {
+        "input": 2,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "output": 10,
+        "provider": "OpenAI"
+      },
+      "gpt-6-luna": {
+        "input": 0.2,
+        "cache_read": 0.02,
+        "cache_write": 0.25,
+        "output": 1,
+        "provider": "OpenAI"
+      },
+      "gpt-5.6-sol": {
+        "input": 5,
+        "cache_read": 0.5,
+        "cache_write": 6.25,
+        "output": 30,
+        "provider": "OpenAI"
+      },
+      "gpt-5.6-terra": {
+        "input": 2,
+        "cache_read": 0.2,
+        "cache_write": 2.5,
+        "output": 12,
+        "provider": "OpenAI"
+      },
+      "gpt-5.6-luna": {
+        "input": 0.2,
+        "cache_read": 0.02,
+        "cache_write": 0.25,
+        "output": 1.2,
+        "provider": "OpenAI"
+      },
+      "gpt-5.5": {
+        "input": 5,
+        "cache_read": 0.5,
+        "cache_write": 6.25,
+        "output": 30,
+        "provider": "OpenAI"
+      },
+      "codex-auto-review": {
+        "input": 0.2,
+        "cache_read": 0.02,
+        "cache_write": 0.25,
+        "output": 1.2,
+        "provider": "OpenAI"
+      },
+      "deepseek-flash": {
+        "input": 0.225,
+        "cache_read": 0.0045,
+        "cache_write": 0,
+        "output": 0.9,
+        "provider": "DeepSeek"
+      },
+      "deepseek-v4-flash": {
+        "input": 0.14,
+        "cache_read": 0.0028,
+        "cache_write": 0,
+        "output": 0.28,
+        "provider": "DeepSeek"
+      },
+      "deepseek-v4-flash-vision-exp": {
+        "input": 0.41,
+        "cache_read": 0.0069,
+        "cache_write": 0,
+        "output": 1.65,
+        "provider": "DeepSeek"
+      },
+      "deepseek-v4-pro": {
+        "input": 0.99,
+        "cache_read": 0.033,
+        "cache_write": 0,
+        "output": 2.97,
+        "provider": "DeepSeek"
+      }
+    },
+    "prefixes": [
+      {
+        "prefix": "gemini-4-carbon",
+        "input": 4,
+        "cache_read": 0.2,
+        "cache_write": 5,
+        "output": 20,
+        "provider": "Google"
+      },
+      {
+        "prefix": "gemini-4-neon",
+        "input": 3,
+        "cache_read": 0.15,
+        "cache_write": 3.75,
+        "output": 15,
+        "provider": "Google"
+      },
+      {
+        "prefix": "gemini-4-hydrogen",
+        "input": 1.5,
+        "cache_read": 0.075,
+        "cache_write": 1.875,
+        "output": 7.5,
+        "provider": "Google"
+      },
+      {
+        "prefix": "claude-opus-5-5",
+        "input": 4,
+        "cache_read": 0.2,
+        "cache_write": 5,
+        "output": 20,
+        "provider": "Anthropic"
+      },
+      {
+        "prefix": "claude-opus-5.5",
+        "input": 4,
+        "cache_read": 0.2,
+        "cache_write": 5,
+        "output": 20,
+        "provider": "Anthropic"
+      },
+      {
+        "prefix": "claude-sonnet-5-5",
+        "input": 2,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "output": 10,
+        "provider": "Anthropic"
+      },
+      {
+        "prefix": "claude-sonnet-5.5",
+        "input": 2,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "output": 10,
+        "provider": "Anthropic"
+      },
+      {
+        "prefix": "claude-opus-4",
+        "input": 5,
+        "cache_read": 0.5,
+        "cache_write": 6.25,
+        "output": 25,
+        "provider": "Anthropic"
+      },
+      {
+        "prefix": "claude-sonnet-4",
+        "input": 3,
+        "cache_read": 0.3,
+        "cache_write": 3.75,
+        "output": 15,
+        "provider": "Anthropic"
+      },
+      {
+        "prefix": "claude-haiku",
+        "input": 0.8,
+        "cache_read": 0.08,
+        "cache_write": 1,
+        "output": 4,
+        "provider": "Anthropic"
+      },
+      {
+        "prefix": "gpt-6.3-astra",
+        "input": 8,
+        "cache_read": 0.4,
+        "cache_write": 10,
+        "output": 40,
+        "provider": "OpenAI"
+      },
+      {
+        "prefix": "gpt-6.2-astra",
+        "input": 8,
+        "cache_read": 0.4,
+        "cache_write": 10,
+        "output": 40,
+        "provider": "OpenAI"
+      },
+      {
+        "prefix": "gpt-6.2-sol",
+        "input": 2,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "output": 10,
+        "provider": "OpenAI"
+      },
+      {
+        "prefix": "gpt-6",
+        "input": 2,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "output": 10,
+        "provider": "OpenAI"
+      },
+      {
+        "prefix": "deepseek-reasoner",
+        "input": 0.55,
+        "cache_read": 0.14,
+        "cache_write": 0,
+        "output": 2.19,
+        "provider": "DeepSeek"
+      },
+      {
+        "prefix": "deepseek",
+        "input": 0.225,
+        "cache_read": 0.0045,
+        "cache_write": 0,
+        "output": 0.9,
+        "provider": "DeepSeek"
+      }
+    ]
   },
   "records": [
     {
@@ -66,7 +322,8 @@
       "cache_write": 0,
       "output": 3269,
       "reasoning": 0,
-      "total": 123172
+      "total": 123172,
+      "cost_cny": 0.033365
     },
     {
       "date": "2026-04-29",
@@ -79,7 +336,8 @@
       "cache_write": 0,
       "output": 4107,
       "reasoning": 0,
-      "total": 370368
+      "total": 370368,
+      "cost_cny": 0.108166
     },
     {
       "date": "2026-04-30",
@@ -92,7 +350,8 @@
       "cache_write": 0,
       "output": 8566,
       "reasoning": 0,
-      "total": 1876367
+      "total": 1876367,
+      "cost_cny": 0.235272
     },
     {
       "date": "2026-05-01",
@@ -105,7 +364,8 @@
       "cache_write": 0,
       "output": 6565,
       "reasoning": 0,
-      "total": 2326745
+      "total": 2326745,
+      "cost_cny": 0.123308
     },
     {
       "date": "2026-05-02",
@@ -118,7 +378,8 @@
       "cache_write": 0,
       "output": 3921,
       "reasoning": 0,
-      "total": 2468114
+      "total": 2468114,
+      "cost_cny": 0.079769
     },
     {
       "date": "2026-05-03",
@@ -131,7 +392,8 @@
       "cache_write": 0,
       "output": 3605,
       "reasoning": 0,
-      "total": 3108058
+      "total": 3108058,
+      "cost_cny": 0.091444
     },
     {
       "date": "2026-05-04",
@@ -144,7 +406,8 @@
       "cache_write": 0,
       "output": 2743,
       "reasoning": 0,
-      "total": 3499535
+      "total": 3499535,
+      "cost_cny": 0.102101
     },
     {
       "date": "2026-05-05",
@@ -157,7 +420,8 @@
       "cache_write": 0,
       "output": 3135,
       "reasoning": 0,
-      "total": 3973316
+      "total": 3973316,
+      "cost_cny": 0.253768
     },
     {
       "date": "2026-05-06",
@@ -170,7 +434,8 @@
       "cache_write": 0,
       "output": 6514,
       "reasoning": 0,
-      "total": 5281099
+      "total": 5281099,
+      "cost_cny": 0.364595
     },
     {
       "date": "2026-05-07",
@@ -183,7 +448,8 @@
       "cache_write": 0,
       "output": 46968,
       "reasoning": 0,
-      "total": 5643759
+      "total": 5643759,
+      "cost_cny": 0.320891
     },
     {
       "date": "2026-05-08",
@@ -196,7 +462,8 @@
       "cache_write": 0,
       "output": 7939,
       "reasoning": 0,
-      "total": 668787
+      "total": 668787,
+      "cost_cny": 0.208333
     },
     {
       "date": "2026-05-09",
@@ -209,7 +476,8 @@
       "cache_write": 0,
       "output": 84893,
       "reasoning": 0,
-      "total": 12207966
+      "total": 12207966,
+      "cost_cny": 1.526218
     },
     {
       "date": "2026-05-10",
@@ -222,7 +490,8 @@
       "cache_write": 0,
       "output": 2,
       "reasoning": 0,
-      "total": 12
+      "total": 12,
+      "cost_cny": 0.000014
     },
     {
       "date": "2026-05-13",
@@ -235,7 +504,8 @@
       "cache_write": 0,
       "output": 76922,
       "reasoning": 0,
-      "total": 6896114
+      "total": 6896114,
+      "cost_cny": 0.821709
     },
     {
       "date": "2026-05-13",
@@ -248,7 +518,8 @@
       "cache_write": 0,
       "output": 3422,
       "reasoning": 0,
-      "total": 904542
+      "total": 904542,
+      "cost_cny": 0.236887
     },
     {
       "date": "2026-05-14",
@@ -261,7 +532,8 @@
       "cache_write": 0,
       "output": 33114,
       "reasoning": 0,
-      "total": 424069
+      "total": 424069,
+      "cost_cny": 0.192128
     },
     {
       "date": "2026-05-14",
@@ -274,7 +546,8 @@
       "cache_write": 0,
       "output": 482,
       "reasoning": 0,
-      "total": 63042
+      "total": 63042,
+      "cost_cny": 0.097657
     },
     {
       "date": "2026-05-16",
@@ -287,7 +560,8 @@
       "cache_write": 0,
       "output": 2,
       "reasoning": 0,
-      "total": 12
+      "total": 12,
+      "cost_cny": 0.000014
     },
     {
       "date": "2026-05-18",
@@ -300,7 +574,8 @@
       "cache_write": 0,
       "output": 2441,
       "reasoning": 0,
-      "total": 808966
+      "total": 808966,
+      "cost_cny": 0.12525
     },
     {
       "date": "2026-05-24",
@@ -313,7 +588,8 @@
       "cache_write": 0,
       "output": 1,
       "reasoning": 0,
-      "total": 6
+      "total": 6,
+      "cost_cny": 0.000007
     },
     {
       "date": "2026-05-26",
@@ -326,7 +602,8 @@
       "cache_write": 0,
       "output": 205,
       "reasoning": 0,
-      "total": 41458
+      "total": 41458,
+      "cost_cny": 0.041663
     },
     {
       "date": "2026-06-08",
@@ -404,7 +681,8 @@
       "cache_write": 0,
       "output": 5204,
       "reasoning": 0,
-      "total": 382006
+      "total": 382006,
+      "cost_cny": 0.173454
     },
     {
       "date": "2026-06-22",
@@ -417,7 +695,8 @@
       "cache_write": 0,
       "output": 140588,
       "reasoning": 0,
-      "total": 51267829
+      "total": 51267829,
+      "cost_cny": 1.487813
     },
     {
       "date": "2026-06-23",
@@ -443,7 +722,8 @@
       "cache_write": 0,
       "output": 103755,
       "reasoning": 0,
-      "total": 13064143
+      "total": 13064143,
+      "cost_cny": 3.489951
     },
     {
       "date": "2026-07-28",
@@ -456,7 +736,8 @@
       "cache_write": 0,
       "output": 803,
       "reasoning": 0,
-      "total": 105262
+      "total": 105262,
+      "cost_cny": 0.038704
     },
     {
       "date": "2026-07-29",
@@ -469,7 +750,8 @@
       "cache_write": 0,
       "output": 579,
       "reasoning": 0,
-      "total": 51039
+      "total": 51039,
+      "cost_cny": 0.080598
     },
     {
       "date": "2026-08-16",
@@ -482,7 +764,8 @@
       "cache_write": 0,
       "output": 123,
       "reasoning": 0,
-      "total": 8451
+      "total": 8451,
+      "cost_cny": 0.008574
     },
     {
       "date": "2026-08-17",
@@ -625,7 +908,8 @@
       "cache_write": 0,
       "output": 1734,
       "reasoning": 0,
-      "total": 96404
+      "total": 96404,
+      "cost_cny": 0.033808
     },
     {
       "date": "2026-08-27",
@@ -651,7 +935,8 @@
       "cache_write": 0,
       "output": 10391,
       "reasoning": 0,
-      "total": 110027
+      "total": 110027,
+      "cost_cny": 0.077615
     },
     {
       "date": "2026-08-28",
@@ -664,7 +949,8 @@
       "cache_write": 0,
       "output": 895,
       "reasoning": 0,
-      "total": 100653
+      "total": 100653,
+      "cost_cny": 0.116903
     },
     {
       "date": "2026-08-29",
@@ -677,7 +963,8 @@
       "cache_write": 0,
       "output": 1184,
       "reasoning": 0,
-      "total": 2310
+      "total": 2310,
+      "cost_cny": 0.00646
     },
     {
       "date": "2026-08-31",
@@ -742,7 +1029,8 @@
       "cache_write": 0,
       "output": 60239,
       "reasoning": 0,
-      "total": 4944350
+      "total": 4944350,
+      "cost_cny": 0.911819
     },
     {
       "date": "2026-09-04",
@@ -781,7 +1069,8 @@
       "cache_write": 0,
       "output": 759,
       "reasoning": 0,
-      "total": 392753
+      "total": 392753,
+      "cost_cny": 0.418512
     },
     {
       "date": "2026-09-05",
@@ -807,7 +1096,8 @@
       "cache_write": 0,
       "output": 6358,
       "reasoning": 0,
-      "total": 1207833
+      "total": 1207833,
+      "cost_cny": 0.277537
     },
     {
       "date": "2026-09-07",
@@ -1041,7 +1331,8 @@
       "cache_write": 0,
       "output": 10340,
       "reasoning": 0,
-      "total": 860587
+      "total": 860587,
+      "cost_cny": 0.397353
     },
     {
       "date": "2026-09-17",
@@ -1223,7 +1514,8 @@
       "cache_write": 0,
       "output": 330,
       "reasoning": 0,
-      "total": 152952
+      "total": 152952,
+      "cost_cny": 0.153942
     },
     {
       "date": "2026-09-28",
@@ -1574,7 +1866,8 @@
       "cache_write": 0,
       "output": 4688,
       "reasoning": 0,
-      "total": 50225
+      "total": 50225,
+      "cost_cny": 0.040079
     },
     {
       "date": "2026-10-23",
@@ -1587,7 +1880,8 @@
       "cache_write": 0,
       "output": 51558,
       "reasoning": 0,
-      "total": 4984716
+      "total": 4984716,
+      "cost_cny": 0.373799
     },
     {
       "date": "2026-10-25",
@@ -1600,7 +1894,8 @@
       "cache_write": 0,
       "output": 10708,
       "reasoning": 0,
-      "total": 987431
+      "total": 987431,
+      "cost_cny": 0.126422
     },
     {
       "date": "2026-10-25",
@@ -1691,7 +1986,8 @@
       "cache_write": 0,
       "output": 43860,
       "reasoning": 0,
-      "total": 5123653
+      "total": 5123653,
+      "cost_cny": 0.357177
     },
     {
       "date": "2026-10-27",
@@ -2289,7 +2585,8 @@
       "cache_write": 0,
       "output": 8011,
       "reasoning": 0,
-      "total": 86279
+      "total": 86279,
+      "cost_cny": 0.100703
     },
     {
       "date": "2026-11-11",
@@ -2328,7 +2625,8 @@
       "cache_write": 0,
       "output": 8470,
       "reasoning": 0,
-      "total": 377259
+      "total": 377259,
+      "cost_cny": 0.087062
     },
     {
       "date": "2026-11-12",
@@ -2367,7 +2665,8 @@
       "cache_write": 0,
       "output": 174751,
       "reasoning": 0,
-      "total": 11969292
+      "total": 11969292,
+      "cost_cny": 2.213207
     },
     {
       "date": "2026-11-13",
@@ -3765,13 +4064,13 @@
       "host": "迪生星空",
       "source": "antigravity",
       "model": "gemini-4-neon-low",
-      "calls": 2,
-      "uncached_input": 167589,
-      "cache_read": 163336,
+      "calls": 3,
+      "uncached_input": 170114,
+      "cache_read": 327464,
       "cache_write": 0,
-      "output": 1740,
+      "output": 2685,
       "reasoning": 0,
-      "total": 332665
+      "total": 500263
     },
     {
       "date": "2026-12-15",
@@ -3811,6 +4110,71 @@
       "output": 3608,
       "reasoning": 22,
       "total": 800561
+    },
+    {
+      "date": "2026-12-16",
+      "host": "迪生星空",
+      "source": "antigravity",
+      "model": "gemini-4-neon-low",
+      "calls": 9,
+      "uncached_input": 416320,
+      "cache_read": 1604241,
+      "cache_write": 0,
+      "output": 4311,
+      "reasoning": 0,
+      "total": 2024872
+    },
+    {
+      "date": "2026-12-16",
+      "host": "迪生星空",
+      "source": "antigravity",
+      "model": "gemini-4-neon-medium",
+      "calls": 3,
+      "uncached_input": 240554,
+      "cache_read": 465892,
+      "cache_write": 0,
+      "output": 2118,
+      "reasoning": 0,
+      "total": 708564
+    },
+    {
+      "date": "2026-12-16",
+      "host": "迪生星空",
+      "source": "codex",
+      "model": "codex-auto-review",
+      "calls": 20,
+      "uncached_input": 267810,
+      "cache_read": 999567,
+      "cache_write": 0,
+      "output": 2169,
+      "reasoning": 1092,
+      "total": 1269546
+    },
+    {
+      "date": "2026-12-16",
+      "host": "迪生星空",
+      "source": "codex",
+      "model": "gpt-6.2-sol",
+      "calls": 19,
+      "uncached_input": 768255,
+      "cache_read": 6740661,
+      "cache_write": 0,
+      "output": 6666,
+      "reasoning": 2148,
+      "total": 7515582
+    },
+    {
+      "date": "2026-12-16",
+      "host": "迪生星空",
+      "source": "codex",
+      "model": "gpt-6.3-astra",
+      "calls": 123,
+      "uncached_input": 209870,
+      "cache_read": 8472963,
+      "cache_write": 0,
+      "output": 51210,
+      "reasoning": 772,
+      "total": 8734043
     }
   ]
 }
