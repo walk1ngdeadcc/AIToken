@@ -1,7 +1,7 @@
 {
   "host": "MacBookPro",
   "os": "darwin",
-  "updated_at": "2026-12-14T22:40:38+08:00",
+  "updated_at": "2026-12-19T13:08:16+08:00",
   "records": [
     {
       "date": "2026-08-21",
@@ -475,13 +475,13 @@
       "date": "2026-12-14",
       "source": "antigravity",
       "model": "gemini-4-carbon-medium",
-      "calls": 16,
-      "uncached_input": 386967,
-      "cache_read": 619399,
+      "calls": 35,
+      "uncached_input": 455958,
+      "cache_read": 3520022,
       "cache_write": 0,
-      "output": 24828,
+      "output": 59235,
       "reasoning": 0,
-      "total": 1031194
+      "total": 4035215
     },
     {
       "date": "2026-12-14",
@@ -506,6 +506,54 @@
       "output": 362,
       "reasoning": 0,
       "total": 610882
+    },
+    {
+      "date": "2026-12-15",
+      "source": "antigravity",
+      "model": "gemini-4-carbon-medium",
+      "calls": 19,
+      "uncached_input": 196071,
+      "cache_read": 3479084,
+      "cache_write": 0,
+      "output": 42252,
+      "reasoning": 0,
+      "total": 3717407
+    },
+    {
+      "date": "2026-12-16",
+      "source": "antigravity",
+      "model": "gemini-4-carbon-medium",
+      "calls": 34,
+      "uncached_input": 479675,
+      "cache_read": 5665035,
+      "cache_write": 0,
+      "output": 55327,
+      "reasoning": 0,
+      "total": 6200037
+    },
+    {
+      "date": "2026-12-17",
+      "source": "antigravity",
+      "model": "gemini-4-carbon-medium",
+      "calls": 16,
+      "uncached_input": 109821,
+      "cache_read": 246865,
+      "cache_write": 0,
+      "output": 6981,
+      "reasoning": 0,
+      "total": 363667
+    },
+    {
+      "date": "2026-12-19",
+      "source": "antigravity",
+      "model": "gemini-helium-medium",
+      "calls": 1,
+      "uncached_input": 246661,
+      "cache_read": 0,
+      "cache_write": 0,
+      "output": 156,
+      "reasoning": 0,
+      "total": 246817
     }
   ]
 }
