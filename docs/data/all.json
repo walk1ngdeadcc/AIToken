@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T07:59:50.800Z",
+  "generated_at": "2026-12-23T09:36:11.925Z",
   "hosts": [
     "DeepSeek-API",
     "MacBookPro",
@@ -46,8 +46,8 @@
     },
     "迪生星空": {
       "os": "win32",
-      "updated_at": "2026-12-23T15:59:50+08:00",
-      "record_count": 223
+      "updated_at": "2026-12-23T17:36:11+08:00",
+      "record_count": 225
     },
     "DeepSeek-API": {
       "os": "cloud",
@@ -4375,28 +4375,54 @@
     {
       "date": "2026-12-23",
       "host": "迪生星空",
+      "source": "antigravity",
+      "model": "gemini-4-neon-medium",
+      "calls": 27,
+      "uncached_input": 247458,
+      "cache_read": 1310585,
+      "cache_write": 0,
+      "output": 27418,
+      "reasoning": 0,
+      "total": 1585461
+    },
+    {
+      "date": "2026-12-23",
+      "host": "迪生星空",
       "source": "codex",
       "model": "codex-auto-review",
-      "calls": 132,
-      "uncached_input": 1443009,
-      "cache_read": 17817717,
+      "calls": 143,
+      "uncached_input": 1544194,
+      "cache_read": 18716466,
       "cache_write": 0,
-      "output": 18600,
-      "reasoning": 5297,
-      "total": 19279326
+      "output": 19613,
+      "reasoning": 5859,
+      "total": 20280273
+    },
+    {
+      "date": "2026-12-23",
+      "host": "迪生星空",
+      "source": "codex",
+      "model": "gpt-6-luna",
+      "calls": 5,
+      "uncached_input": 83397,
+      "cache_read": 331020,
+      "cache_write": 0,
+      "output": 841,
+      "reasoning": 327,
+      "total": 415258
     },
     {
       "date": "2026-12-23",
       "host": "迪生星空",
       "source": "codex",
       "model": "gpt-6.2-sol",
-      "calls": 71,
-      "uncached_input": 823807,
-      "cache_read": 18157298,
+      "calls": 108,
+      "uncached_input": 851179,
+      "cache_read": 29358822,
       "cache_write": 0,
-      "output": 17386,
-      "reasoning": 1175,
-      "total": 18998491
+      "output": 26166,
+      "reasoning": 1578,
+      "total": 30236167
     },
     {
       "date": "2026-12-23",
