@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T10:15:09.040Z",
+  "generated_at": "2026-12-24T10:15:06.233Z",
   "hosts": [
     "DeepSeek-API",
     "MacBookPro",
@@ -46,8 +46,8 @@
     },
     "迪生星空": {
       "os": "win32",
-      "updated_at": "2026-12-23T18:15:08+08:00",
-      "record_count": 225
+      "updated_at": "2026-12-24T18:15:06+08:00",
+      "record_count": 228
     },
     "DeepSeek-API": {
       "os": "cloud",
@@ -4436,6 +4436,45 @@
       "output": 103655,
       "reasoning": 2742,
       "total": 40083099
+    },
+    {
+      "date": "2026-12-24",
+      "host": "迪生星空",
+      "source": "codex",
+      "model": "codex-auto-review",
+      "calls": 41,
+      "uncached_input": 206115,
+      "cache_read": 1321392,
+      "cache_write": 0,
+      "output": 4614,
+      "reasoning": 2651,
+      "total": 1532121
+    },
+    {
+      "date": "2026-12-24",
+      "host": "迪生星空",
+      "source": "codex",
+      "model": "gpt-6.2-sol",
+      "calls": 59,
+      "uncached_input": 115946,
+      "cache_read": 2388118,
+      "cache_write": 0,
+      "output": 9973,
+      "reasoning": 811,
+      "total": 2514037
+    },
+    {
+      "date": "2026-12-24",
+      "host": "迪生星空",
+      "source": "codex",
+      "model": "gpt-6.3-astra",
+      "calls": 124,
+      "uncached_input": 497106,
+      "cache_read": 7719203,
+      "cache_write": 0,
+      "output": 50085,
+      "reasoning": 854,
+      "total": 8266394
     }
   ]
 }
