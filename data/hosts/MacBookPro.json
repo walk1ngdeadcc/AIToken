@@ -1,7 +1,7 @@
 {
   "host": "MacBookPro",
   "os": "darwin",
-  "updated_at": "2026-12-27T14:49:31+08:00",
+  "updated_at": "2026-12-28T11:24:38+08:00",
   "records": [
     {
       "date": "2026-08-21",
@@ -655,37 +655,85 @@
       "date": "2026-12-27",
       "source": "antigravity",
       "model": "gemini-4-neon-medium",
-      "calls": 39,
-      "uncached_input": 1835751,
-      "cache_read": 11951356,
+      "calls": 58,
+      "uncached_input": 4002426,
+      "cache_read": 17953038,
       "cache_write": 0,
-      "output": 53846,
+      "output": 66422,
       "reasoning": 0,
-      "total": 13840953
+      "total": 22021886
     },
     {
       "date": "2026-12-27",
       "source": "antigravity",
       "model": "gemini-helium-medium",
-      "calls": 1,
-      "uncached_input": 258630,
-      "cache_read": 0,
+      "calls": 3,
+      "uncached_input": 264168,
+      "cache_read": 513834,
       "cache_write": 0,
-      "output": 125,
+      "output": 1222,
       "reasoning": 0,
-      "total": 258755
+      "total": 779224
     },
     {
       "date": "2026-12-27",
       "source": "codex",
       "model": "gpt-6.3-astra",
-      "calls": 60,
-      "uncached_input": 58144,
-      "cache_read": 2504138,
+      "calls": 335,
+      "uncached_input": 300857,
+      "cache_read": 54589143,
       "cache_write": 0,
-      "output": 15617,
-      "reasoning": 420,
-      "total": 2577899
+      "output": 97980,
+      "reasoning": 4057,
+      "total": 54987980
+    },
+    {
+      "date": "2026-12-28",
+      "source": "antigravity",
+      "model": "antigravity-unknown",
+      "calls": 1,
+      "uncached_input": 3633,
+      "cache_read": 511017,
+      "cache_write": 0,
+      "output": 3140,
+      "reasoning": 0,
+      "total": 517790
+    },
+    {
+      "date": "2026-12-28",
+      "source": "antigravity",
+      "model": "gemini-4-neon-medium",
+      "calls": 30,
+      "uncached_input": 1993717,
+      "cache_read": 8399511,
+      "cache_write": 0,
+      "output": 38910,
+      "reasoning": 0,
+      "total": 10432138
+    },
+    {
+      "date": "2026-12-28",
+      "source": "antigravity",
+      "model": "gemini-helium-medium",
+      "calls": 1,
+      "uncached_input": 259782,
+      "cache_read": 0,
+      "cache_write": 0,
+      "output": 124,
+      "reasoning": 0,
+      "total": 259906
+    },
+    {
+      "date": "2026-12-28",
+      "source": "codex",
+      "model": "gpt-6.3-astra",
+      "calls": 2,
+      "uncached_input": 2241,
+      "cache_read": 620230,
+      "cache_write": 0,
+      "output": 4078,
+      "reasoning": 175,
+      "total": 626549
     }
   ]
 }
