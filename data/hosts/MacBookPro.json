@@ -1,7 +1,7 @@
 {
   "host": "MacBookPro",
   "os": "darwin",
-  "updated_at": "2026-12-28T11:24:38+08:00",
+  "updated_at": "2026-12-31T20:34:33+08:00",
   "records": [
     {
       "date": "2026-08-21",
@@ -703,25 +703,25 @@
       "date": "2026-12-28",
       "source": "antigravity",
       "model": "gemini-4-neon-medium",
-      "calls": 30,
-      "uncached_input": 1993717,
-      "cache_read": 8399511,
+      "calls": 45,
+      "uncached_input": 2197508,
+      "cache_read": 9435954,
       "cache_write": 0,
-      "output": 38910,
+      "output": 76016,
       "reasoning": 0,
-      "total": 10432138
+      "total": 11709478
     },
     {
       "date": "2026-12-28",
       "source": "antigravity",
       "model": "gemini-helium-medium",
-      "calls": 1,
-      "uncached_input": 259782,
-      "cache_read": 0,
+      "calls": 3,
+      "uncached_input": 265313,
+      "cache_read": 516131,
       "cache_write": 0,
-      "output": 124,
+      "output": 1219,
       "reasoning": 0,
-      "total": 259906
+      "total": 782663
     },
     {
       "date": "2026-12-28",
@@ -734,6 +734,114 @@
       "output": 4078,
       "reasoning": 175,
       "total": 626549
+    },
+    {
+      "date": "2026-12-29",
+      "source": "antigravity",
+      "model": "gemini-4-carbon-medium",
+      "calls": 91,
+      "uncached_input": 1456488,
+      "cache_read": 20471489,
+      "cache_write": 0,
+      "output": 185457,
+      "reasoning": 0,
+      "total": 22113434
+    },
+    {
+      "date": "2026-12-29",
+      "source": "codex",
+      "model": "codex-auto-review",
+      "calls": 69,
+      "uncached_input": 151900,
+      "cache_read": 5831836,
+      "cache_write": 0,
+      "output": 6827,
+      "reasoning": 2108,
+      "total": 5990563
+    },
+    {
+      "date": "2026-12-29",
+      "source": "codex",
+      "model": "gpt-6.3-astra",
+      "calls": 128,
+      "uncached_input": 156248,
+      "cache_read": 14665380,
+      "cache_write": 0,
+      "output": 23318,
+      "reasoning": 681,
+      "total": 14844946
+    },
+    {
+      "date": "2026-12-30",
+      "source": "antigravity",
+      "model": "gemini-4-carbon-medium",
+      "calls": 50,
+      "uncached_input": 1809446,
+      "cache_read": 15269828,
+      "cache_write": 0,
+      "output": 74415,
+      "reasoning": 0,
+      "total": 17153689
+    },
+    {
+      "date": "2026-12-31",
+      "source": "antigravity",
+      "model": "claude-sonnet-5-5-low",
+      "calls": 9,
+      "uncached_input": 654857,
+      "cache_read": 5084718,
+      "cache_write": 0,
+      "output": 8800,
+      "reasoning": 0,
+      "total": 5748375
+    },
+    {
+      "date": "2026-12-31",
+      "source": "antigravity",
+      "model": "gemini-4-carbon-medium",
+      "calls": 17,
+      "uncached_input": 1339377,
+      "cache_read": 5936397,
+      "cache_write": 0,
+      "output": 84456,
+      "reasoning": 0,
+      "total": 7360230
+    },
+    {
+      "date": "2026-12-31",
+      "source": "antigravity",
+      "model": "gemini-4-hydrogen-tiered-high",
+      "calls": 17,
+      "uncached_input": 67866,
+      "cache_read": 77024,
+      "cache_write": 0,
+      "output": 7858,
+      "reasoning": 0,
+      "total": 152748
+    },
+    {
+      "date": "2026-12-31",
+      "source": "antigravity",
+      "model": "gemini-4-neon-medium",
+      "calls": 44,
+      "uncached_input": 426197,
+      "cache_read": 14376661,
+      "cache_write": 0,
+      "output": 47269,
+      "reasoning": 0,
+      "total": 14850127
+    },
+    {
+      "date": "2026-12-31",
+      "source": "codex",
+      "model": "gpt-6.3-astra",
+      "calls": 3,
+      "uncached_input": 114672,
+      "cache_read": 228044,
+      "cache_write": 0,
+      "output": 210,
+      "reasoning": 0,
+      "total": 342926
     }
   ]
 }
